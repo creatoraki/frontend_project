@@ -1,0 +1,432 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Soft Modern + Memphis Color Palette */
+  /* Base - Clean whites and soft grays */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F9FC;
+  --bg-tertiary: #EEF2F7;
+  --bg-panel: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-dark: #2D3748;
+  --bg-ink: #1A202C;
+
+  /* Primary - Playful Blue */
+  --accent-blue: #4F8CFF;
+  --accent-blue-light: #7BABFF;
+  --accent-blue-dim: rgba(79, 140, 255, 0.12);
+  --accent-blue-medium: rgba(79, 140, 255, 0.25);
+  --accent-blue-glow: rgba(79, 140, 255, 0.4);
+
+  /* Secondary - Fresh Green */
+  --accent-green: #34D399;
+  --accent-green-light: #6EE7B7;
+  --accent-green-dim: rgba(52, 211, 153, 0.12);
+  --accent-green-medium: rgba(52, 211, 153, 0.25);
+
+  /* Memphis Accent Colors */
+  --memphis-coral: #FF6B8A;
+  --memphis-coral-dim: rgba(255, 107, 138, 0.15);
+  --memphis-yellow: #FFD93D;
+  --memphis-yellow-dim: rgba(255, 217, 61, 0.2);
+  --memphis-purple: #A78BFA;
+  --memphis-purple-dim: rgba(167, 139, 250, 0.15);
+
+  /* Semantic colors */
+  --accent-success: #10B981;
+  --accent-success-dim: rgba(16, 185, 129, 0.12);
+  --accent-danger: #F43F5E;
+  --accent-danger-dim: rgba(244, 63, 94, 0.12);
+  --accent-info: var(--accent-blue);
+  --accent-info-dim: var(--accent-blue-dim);
+  --accent-warning: #FBBF24;
+  --accent-warning-dim: rgba(251, 191, 36, 0.15);
+
+  /* Text colors */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --text-light: #FFFFFF;
+  --text-accent: var(--accent-blue);
+
+  /* Borders */
+  --border-heavy: #CBD5E1;
+  --border-medium: #E2E8F0;
+  --border-light: #F1F5F9;
+  --border-accent: var(--accent-blue);
+
+  /* Shadows - Soft and playful */
+  --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.06);
+  --shadow-md: 0 8px 24px rgba(30, 41, 59, 0.08);
+  --shadow-lg: 0 16px 48px rgba(30, 41, 59, 0.12);
+  --shadow-colored-blue: 0 8px 24px rgba(79, 140, 255, 0.25);
+  --shadow-colored-green: 0 8px 24px rgba(52, 211, 153, 0.25);
+
+  /* Typography - Friendly and modern */
+  --font-display: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'Consolas', monospace;
+
+  /* Timing - Bouncy and playful */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Radius - Soft and rounded */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Memphis geometric patterns */
+  --pattern-dots: radial-gradient(circle, var(--accent-blue) 2px, transparent 2px);
+  --pattern-lines: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    var(--accent-green-dim) 10px,
+    var(--accent-green-dim) 12px
+  );
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Soft gradient background with Memphis shapes */
+body {
+  background: var(--bg-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Decorative Memphis shapes */
+body::before {
+  content: '';
+  position: fixed;
+  top: 60px;
+  right: 80px;
+  width: 120px;
+  height: 120px;
+  background: var(--accent-blue-dim);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 100px;
+  left: 60px;
+  width: 80px;
+  height: 80px;
+  background: var(--accent-green-dim);
+  border-radius: var(--radius-md);
+  transform: rotate(15deg);
+  pointer-events: none;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Playful scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-green));
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-blue-light), var(--accent-green-light));
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-blue);
+  color: var(--text-light);
+}
+
+/* Global animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Soft panel utility */
+.soft-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Memphis decorative shapes */
+.memphis-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.memphis-square {
+  position: absolute;
+  border-radius: var(--radius-sm);
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.memphis-triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid var(--accent-green-dim);
+  pointer-events: none;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Primary button - Soft with gradient */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-light));
+  color: var(--text-light);
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  transition: all 0.3s var(--ease-bounce);
+  box-shadow: var(--shadow-colored-blue);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(79, 140, 255, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-medium);
+  transition: all 0.3s var(--ease-bounce);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Outline button with playful hover */
+.btn-outline {
+  background: transparent;
+  color: var(--accent-blue);
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--accent-blue);
+  transition: all 0.3s var(--ease-bounce);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  transition: left 0.3s var(--ease-smooth);
+  z-index: 0;
+}
+
+.btn-outline:hover::before {
+  left: 0;
+}
+
+.btn-outline:hover {
+  color: var(--text-light);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.btn-outline span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+}
+
+.badge-blue {
+  background: var(--accent-blue-dim);
+  color: var(--accent-blue);
+}
+
+.badge-green {
+  background: var(--accent-green-dim);
+  color: var(--accent-green);
+}
+
+.badge-coral {
+  background: var(--memphis-coral-dim);
+  color: var(--memphis-coral);
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.3s var(--ease-bounce);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Stagger animation delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }

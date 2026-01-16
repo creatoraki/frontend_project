@@ -1,0 +1,371 @@
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #666;
+}
+
+.demoContainer {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.demoHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.demoTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+.sliderContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sliderLabel {
+  font-size: 14px;
+  color: #666;
+}
+
+.slider {
+  width: 200px;
+  cursor: pointer;
+}
+
+.sliderValue {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  min-width: 60px;
+}
+
+/* Container Queries 方案特定样式 */
+.cqDashboard {
+  padding: 24px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  min-height: 400px;
+  resize: horizontal;
+  overflow: auto;
+  border: 2px dashed #ddd;
+}
+
+.cqStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* 定义容器 */
+.cqStatCard {
+  container-type: inline-size;
+  container-name: stat-card;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.cqStatInner {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cqStatTitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.cqStatValue {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+}
+
+.cqStatTrend {
+  font-size: 12px;
+  color: #52c41a;
+  margin-top: 8px;
+  display: none;
+}
+
+/* 容器查询：当卡片容器宽度 >= 200px 时显示趋势 */
+@container stat-card (min-width: 200px) {
+  .cqStatTrend {
+    display: block;
+  }
+}
+
+/* 容器查询：当卡片容器宽度 < 150px 时调整布局 */
+@container stat-card (max-width: 150px) {
+  .cqStatInner {
+    padding: 12px;
+  }
+  .cqStatTitle {
+    font-size: 12px;
+  }
+  .cqStatValue {
+    font-size: 20px;
+  }
+}
+
+.cqCharts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.cqChart {
+  container-type: inline-size;
+  container-name: chart-panel;
+  background: #fff;
+  border-radius: 8px;
+  min-height: 200px;
+}
+
+.cqChartInner {
+  padding: 20px;
+}
+
+.cqChartTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.cqChartContent {
+  display: flex;
+  gap: 16px;
+}
+
+.cqChartMain {
+  flex: 1;
+  min-height: 150px;
+  background: #f5f7fa;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+}
+
+.cqChartLegend {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cqLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.cqLegendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 容器查询：图表面板窄时隐藏图例 */
+@container chart-panel (max-width: 350px) {
+  .cqChartLegend {
+    display: none;
+  }
+  .cqChartTitle {
+    font-size: 14px;
+  }
+}
+
+.cqTable {
+  container-type: inline-size;
+  container-name: data-table;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* 响应式网格 - 基于容器宽度 */
+@container (max-width: 800px) {
+  .cqStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cqCharts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (max-width: 500px) {
+  .cqStats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.principleSection {
+  margin-top: 24px;
+}
+
+.cqDemo {
+  margin: 20px 0;
+  padding: 24px;
+  background: #f5f7fa;
+  border-radius: 8px;
+}
+
+.cqVisual {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cqBox {
+  container-type: inline-size;
+  container-name: demo-box;
+  background: #fff;
+  border-radius: 8px;
+  border: 2px solid #4fc3f7;
+  overflow: hidden;
+  resize: horizontal;
+  min-width: 100px;
+}
+
+.cqBoxInner {
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.cqBoxTitle {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.cqBoxDesc {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+@container demo-box (min-width: 200px) {
+  .cqBoxInner {
+    background: #e3f2fd;
+  }
+  .cqBoxTitle {
+    font-size: 16px;
+  }
+}
+
+@container demo-box (min-width: 300px) {
+  .cqBoxInner {
+    background: #bbdefb;
+    padding: 24px;
+  }
+  .cqBoxTitle {
+    font-size: 18px;
+  }
+  .cqBoxDesc {
+    font-size: 14px;
+  }
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.step {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: #f5f7fa;
+  border-radius: 8px;
+}
+
+.stepNumber {
+  width: 32px;
+  height: 32px;
+  background: #4fc3f7;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.stepContent {
+  flex: 1;
+}
+
+.stepTitle {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.stepDesc {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.propertyTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.propertyTable th,
+.propertyTable td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.propertyTable th {
+  background: #fafafa;
+  font-weight: 500;
+}
+
+.propertyTable code {
+  background: #f5f7fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}

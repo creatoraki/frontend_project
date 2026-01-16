@@ -1,0 +1,447 @@
+/* StatCard - Industrial Panel */
+.statCard {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-heavy);
+  padding: 20px;
+  position: relative;
+  transition: all 0.2s var(--ease-sharp);
+}
+
+/* Corner cut decoration */
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--stripe-pattern);
+}
+
+.statCard::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg-primary);
+  border-left: 2px solid var(--border-heavy);
+  border-bottom: 2px solid var(--border-heavy);
+}
+
+.statCard:hover {
+  border-color: var(--accent-warning);
+  box-shadow: 0 0 20px var(--accent-warning-dim);
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-heavy);
+}
+
+.statTitle {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.statTitle::before {
+  content: '//';
+  margin-right: 6px;
+  color: var(--accent-warning);
+}
+
+.statIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-heavy);
+  color: var(--accent-warning);
+  transition: all 0.2s var(--ease-sharp);
+}
+
+.statCard:hover .statIcon {
+  background: var(--accent-warning);
+  color: var(--bg-primary);
+  border-color: var(--accent-warning);
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  color: var(--accent-warning);
+  text-shadow: 0 0 20px var(--accent-warning-dim);
+}
+
+.statTrend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.statTrend.up {
+  color: var(--accent-success);
+}
+
+.statTrend.down {
+  color: var(--accent-danger);
+}
+
+.trendIcon {
+  font-size: 12px;
+}
+
+/* ChartPanel - Industrial Display */
+.chartPanel {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-heavy);
+  padding: 20px;
+  position: relative;
+}
+
+.chartPanel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--stripe-pattern);
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-heavy);
+}
+
+.chartTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chartTitle::before {
+  content: '■';
+  color: var(--accent-warning);
+  font-size: 10px;
+}
+
+.chartLegend {
+  display: flex;
+  gap: 16px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.legendDot {
+  width: 12px;
+  height: 4px;
+}
+
+.chartContent {
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 20px 0;
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+}
+
+/* Grid lines - Industrial gauge style */
+.chartContent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.chartBar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent-warning) 0%, var(--accent-orange) 100%);
+  min-height: 20px;
+  transition: all 0.2s var(--ease-sharp);
+  position: relative;
+  cursor: pointer;
+  border-top: 2px solid var(--accent-warning);
+}
+
+/* Segmented bar effect */
+.chartBar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 8px,
+    rgba(0, 0, 0, 0.2) 8px,
+    rgba(0, 0, 0, 0.2) 10px
+  );
+  pointer-events: none;
+}
+
+.chartBar:hover {
+  background: var(--accent-warning);
+  box-shadow: 0 0 20px var(--accent-warning-glow);
+}
+
+/* Line chart styles */
+.lineChart {
+  position: relative;
+  height: 200px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-medium);
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--accent-warning);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px var(--accent-warning));
+}
+
+.chartArea {
+  fill: url(#chartGradient);
+}
+
+.chartDot {
+  fill: var(--accent-warning);
+  stroke: var(--bg-panel);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px var(--accent-warning));
+}
+
+/* DataTable - Industrial Terminal */
+.dataTable {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-heavy);
+  padding: 20px;
+  position: relative;
+}
+
+.dataTable::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--stripe-pattern);
+}
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-heavy);
+}
+
+.tableTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tableTitle::before {
+  content: '■';
+  color: var(--accent-warning);
+  font-size: 10px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-medium);
+}
+
+.table th {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-warning);
+  background: var(--bg-secondary);
+  font-family: var(--font-mono);
+  border-bottom: 2px solid var(--border-heavy);
+}
+
+.table td {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+.table tbody tr {
+  transition: all 0.15s var(--ease-sharp);
+}
+
+.table tbody tr:hover td {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status Badge - Industrial indicator */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid;
+}
+
+.statusBadge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.statusBadge.success {
+  background: var(--accent-success-dim);
+  color: var(--accent-success);
+  border-color: var(--accent-success);
+}
+
+.statusBadge.success::before {
+  background: var(--accent-success);
+  box-shadow: 0 0 8px var(--accent-success);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.statusBadge.warning {
+  background: var(--accent-warning-dim);
+  color: var(--accent-warning);
+  border-color: var(--accent-warning);
+}
+
+.statusBadge.warning::before {
+  background: var(--accent-warning);
+  box-shadow: 0 0 8px var(--accent-warning);
+  animation: blink 1s ease-in-out infinite;
+}
+
+.statusBadge.error {
+  background: var(--accent-danger-dim);
+  color: var(--accent-danger);
+  border-color: var(--accent-danger);
+}
+
+.statusBadge.error::before {
+  background: var(--accent-danger);
+  box-shadow: 0 0 8px var(--accent-danger);
+  animation: blink 0.5s ease-in-out infinite;
+}
+
+/* Progress bar - Industrial meter */
+.progressBar {
+  height: 8px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-heavy);
+  overflow: hidden;
+  min-width: 80px;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-warning) 0%, var(--accent-orange) 100%);
+  transition: width 0.5s var(--ease-industrial);
+  position: relative;
+}
+
+/* Segmented meter effect */
+.progressBar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 8px,
+    rgba(0, 0, 0, 0.3) 8px,
+    rgba(0, 0, 0, 0.3) 10px
+  );
+  pointer-events: none;
+}
+
+/* Sparkline mini chart */
+.sparkline {
+  width: 80px;
+  height: 24px;
+}
+
+.sparklinePath {
+  fill: none;
+  stroke: var(--accent-warning);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 2px var(--accent-warning));
+}

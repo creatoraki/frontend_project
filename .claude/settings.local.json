@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(npm create:*)",
+      "Bash(npm install:*)",
+      "Bash(npm cache clean:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm dev)",
+      "Bash(timeout:*)",
+      "Skill(frontend-design)",
+      "WebFetch(domain:www.jiejoe.com)",
+      "Bash(claude mcp list:*)",
+      "Bash(claude mcp add:*)"
+    ]
+  }
+}
