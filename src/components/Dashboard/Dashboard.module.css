@@ -1,90 +1,116 @@
-/* StatCard - Industrial Panel */
+/* StatCard - Cyberpunk Data Panel */
 .statCard {
   background: var(--bg-panel);
-  border: 2px solid var(--border-heavy);
-  padding: 20px;
+  border: 2px solid var(--border-light);
+  padding: 24px;
   position: relative;
-  transition: all 0.2s var(--ease-sharp);
+  transition: all 0.3s var(--ease-cyber);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
-/* Corner cut decoration */
+/* Neon top bar */
 .statCard::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: var(--stripe-pattern);
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-cyber);
 }
 
+/* Scanline effect */
 .statCard::after {
   content: '';
   position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 16px;
-  height: 16px;
-  background: var(--bg-primary);
-  border-left: 2px solid var(--border-heavy);
-  border-bottom: 2px solid var(--border-heavy);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--pattern-scanlines);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 
 .statCard:hover {
-  border-color: var(--accent-warning);
-  box-shadow: 0 0 20px var(--accent-warning-dim);
+  border-color: var(--neon-blue);
+  box-shadow: var(--shadow-neon-blue);
+  transform: translateY(-4px);
+}
+
+.statCard:hover::before {
+  transform: scaleX(1);
+}
+
+.statCard:hover::after {
+  opacity: 0.5;
 }
 
 .statHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-heavy);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-neon-blue);
+  position: relative;
+  z-index: 1;
 }
 
 .statTitle {
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--neon-blue);
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 800;
 }
 
 .statTitle::before {
   content: '//';
   margin-right: 6px;
-  color: var(--accent-warning);
+  color: var(--neon-pink);
 }
 
 .statIcon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  background: var(--bg-elevated);
-  border: 2px solid var(--border-heavy);
-  color: var(--accent-warning);
-  transition: all 0.2s var(--ease-sharp);
+  font-size: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  color: var(--neon-blue);
+  transition: all 0.3s var(--ease-cyber);
+  border-radius: var(--radius-sm);
 }
 
 .statCard:hover .statIcon {
-  background: var(--accent-warning);
-  color: var(--bg-primary);
-  border-color: var(--accent-warning);
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+  color: var(--text-light);
+  border-color: var(--neon-blue-bright);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .statValue {
-  font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  font-family: var(--font-mono);
-  color: var(--accent-warning);
-  text-shadow: 0 0 20px var(--accent-warning-dim);
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
 }
 
 .statTrend {
@@ -93,27 +119,32 @@
   gap: 8px;
   font-size: 12px;
   font-family: var(--font-mono);
-  font-weight: 600;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
 }
 
 .statTrend.up {
-  color: var(--accent-success);
+  color: var(--matrix-green);
 }
 
 .statTrend.down {
-  color: var(--accent-danger);
+  color: var(--neon-pink);
 }
 
 .trendIcon {
-  font-size: 12px;
+  font-size: 14px;
 }
 
-/* ChartPanel - Industrial Display */
+/* ChartPanel - Cyberpunk Display */
 .chartPanel {
   background: var(--bg-panel);
-  border: 2px solid var(--border-heavy);
-  padding: 20px;
+  border: 2px solid var(--neon-blue);
+  padding: 24px;
   position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-neon-blue);
+  overflow: hidden;
 }
 
 .chartPanel::before {
@@ -122,89 +153,101 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: var(--stripe-pattern);
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
 .chartHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-heavy);
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-neon-blue);
+  position: relative;
+  z-index: 1;
 }
 
 .chartTitle {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .chartTitle::before {
-  content: '■';
-  color: var(--accent-warning);
-  font-size: 10px;
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  animation: neonPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 .chartLegend {
   display: flex;
-  gap: 16px;
+  gap: 20px;
 }
 
 .legendItem {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 10px;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
   font-family: var(--font-mono);
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .legendDot {
-  width: 12px;
+  width: 14px;
   height: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .chartContent {
-  height: 200px;
+  height: 220px;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  padding: 20px 0;
+  gap: 10px;
+  padding: 24px 0;
   position: relative;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
 }
 
-/* Grid lines - Industrial gauge style */
+/* Neon grid lines */
 .chartContent::before {
   content: '';
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(0, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.08) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
 }
 
 .chartBar {
   flex: 1;
-  background: linear-gradient(180deg, var(--accent-warning) 0%, var(--accent-orange) 100%);
+  background: linear-gradient(180deg, var(--neon-blue) 0%, var(--neon-pink) 100%);
   min-height: 20px;
-  transition: all 0.2s var(--ease-sharp);
+  transition: all 0.3s var(--ease-cyber);
   position: relative;
   cursor: pointer;
-  border-top: 2px solid var(--accent-warning);
+  border-top: 2px solid var(--neon-blue-bright);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 /* Segmented bar effect */
@@ -215,31 +258,33 @@
   background: repeating-linear-gradient(
     180deg,
     transparent,
-    transparent 8px,
-    rgba(0, 0, 0, 0.2) 8px,
-    rgba(0, 0, 0, 0.2) 10px
+    transparent 10px,
+    rgba(0, 0, 0, 0.2) 10px,
+    rgba(0, 0, 0, 0.2) 12px
   );
   pointer-events: none;
 }
 
 .chartBar:hover {
-  background: var(--accent-warning);
-  box-shadow: 0 0 20px var(--accent-warning-glow);
+  background: linear-gradient(180deg, var(--neon-blue-bright), var(--neon-pink-bright));
+  box-shadow: var(--shadow-neon-blue);
+  transform: scaleY(1.05);
 }
 
 /* Line chart styles */
 .lineChart {
   position: relative;
-  height: 200px;
+  height: 220px;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
 }
 
 .chartLine {
   fill: none;
-  stroke: var(--accent-warning);
-  stroke-width: 2;
-  filter: drop-shadow(0 0 4px var(--accent-warning));
+  stroke: var(--neon-blue);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px var(--neon-blue-glow));
 }
 
 .chartArea {
@@ -247,18 +292,21 @@
 }
 
 .chartDot {
-  fill: var(--accent-warning);
+  fill: var(--neon-pink);
   stroke: var(--bg-panel);
   stroke-width: 2;
-  filter: drop-shadow(0 0 6px var(--accent-warning));
+  filter: drop-shadow(0 0 8px var(--neon-pink-glow));
 }
 
-/* DataTable - Industrial Terminal */
+/* DataTable - Cyberpunk Terminal */
 .dataTable {
   background: var(--bg-panel);
-  border: 2px solid var(--border-heavy);
-  padding: 20px;
+  border: 2px solid var(--neon-blue);
+  padding: 24px;
   position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-neon-blue);
+  overflow: hidden;
 }
 
 .dataTable::before {
@@ -267,39 +315,49 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: var(--stripe-pattern);
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
 .tableHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-heavy);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-neon-blue);
+  position: relative;
+  z-index: 1;
 }
 
 .tableTitle {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .tableTitle::before {
-  content: '■';
-  color: var(--accent-warning);
-  font-size: 10px;
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--neon-blue);
+  border-radius: 50%;
+  animation: neonPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 .tableWrapper {
   overflow-x: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .table {
@@ -309,34 +367,35 @@
 
 .table th,
 .table td {
-  padding: 12px 16px;
+  padding: 14px 18px;
   text-align: left;
-  border-bottom: 1px solid var(--border-medium);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .table th {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent-warning);
+  letter-spacing: 1.5px;
+  color: var(--neon-blue);
   background: var(--bg-secondary);
-  font-family: var(--font-mono);
-  border-bottom: 2px solid var(--border-heavy);
+  font-family: var(--font-display);
+  border-bottom: 2px solid var(--neon-blue);
 }
 
 .table td {
   color: var(--text-secondary);
   font-size: 13px;
   font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 .table tbody tr {
-  transition: all 0.15s var(--ease-sharp);
+  transition: all 0.2s var(--ease-cyber);
 }
 
 .table tbody tr:hover td {
-  background: var(--bg-tertiary);
+  background: var(--neon-blue-dim);
   color: var(--text-primary);
 }
 
@@ -344,18 +403,19 @@
   border-bottom: none;
 }
 
-/* Status Badge - Industrial indicator */
+/* Status Badge - Cyberpunk indicator */
 .statusBadge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 12px;
+  padding: 5px 12px;
   font-size: 10px;
-  font-weight: 700;
-  font-family: var(--font-mono);
+  font-weight: 800;
+  font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 1px;
-  border: 2px solid;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
 }
 
 .statusBadge::before {
@@ -366,56 +426,61 @@
 }
 
 .statusBadge.success {
-  background: var(--accent-success-dim);
-  color: var(--accent-success);
-  border-color: var(--accent-success);
+  background: var(--matrix-green-dim);
+  color: var(--matrix-green);
+  border-color: var(--matrix-green);
+  box-shadow: 0 0 10px var(--matrix-green-dim);
 }
 
 .statusBadge.success::before {
-  background: var(--accent-success);
-  box-shadow: 0 0 8px var(--accent-success);
-  animation: pulse 2s ease-in-out infinite;
+  background: var(--matrix-green);
+  box-shadow: 0 0 10px var(--matrix-green-glow);
+  animation: neonPulse 2s ease-in-out infinite;
 }
 
 .statusBadge.warning {
   background: var(--accent-warning-dim);
   color: var(--accent-warning);
   border-color: var(--accent-warning);
+  box-shadow: 0 0 10px var(--accent-warning-dim);
 }
 
 .statusBadge.warning::before {
   background: var(--accent-warning);
-  box-shadow: 0 0 8px var(--accent-warning);
-  animation: blink 1s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+  animation: flicker 1s ease-in-out infinite;
 }
 
 .statusBadge.error {
-  background: var(--accent-danger-dim);
-  color: var(--accent-danger);
-  border-color: var(--accent-danger);
+  background: var(--neon-pink-dim);
+  color: var(--neon-pink);
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink-dim);
 }
 
 .statusBadge.error::before {
-  background: var(--accent-danger);
-  box-shadow: 0 0 8px var(--accent-danger);
-  animation: blink 0.5s ease-in-out infinite;
+  background: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink-glow);
+  animation: flicker 0.5s ease-in-out infinite;
 }
 
-/* Progress bar - Industrial meter */
+/* Progress bar - Cyberpunk meter */
 .progressBar {
-  height: 8px;
+  height: 10px;
   background: var(--bg-secondary);
-  border: 2px solid var(--border-heavy);
+  border: 2px solid var(--border-light);
   overflow: hidden;
-  min-width: 80px;
+  min-width: 100px;
   position: relative;
+  border-radius: var(--radius-sm);
 }
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-warning) 0%, var(--accent-orange) 100%);
-  transition: width 0.5s var(--ease-industrial);
+  background: linear-gradient(90deg, var(--neon-blue) 0%, var(--neon-pink) 100%);
+  transition: width 0.5s var(--ease-cyber);
   position: relative;
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 /* Segmented meter effect */
@@ -426,22 +491,22 @@
   background: repeating-linear-gradient(
     90deg,
     transparent,
-    transparent 8px,
-    rgba(0, 0, 0, 0.3) 8px,
-    rgba(0, 0, 0, 0.3) 10px
+    transparent 10px,
+    rgba(0, 0, 0, 0.3) 10px,
+    rgba(0, 0, 0, 0.3) 12px
   );
   pointer-events: none;
 }
 
 /* Sparkline mini chart */
 .sparkline {
-  width: 80px;
-  height: 24px;
+  width: 100px;
+  height: 28px;
 }
 
 .sparklinePath {
   fill: none;
-  stroke: var(--accent-warning);
+  stroke: var(--neon-blue);
   stroke-width: 2;
-  filter: drop-shadow(0 0 2px var(--accent-warning));
+  filter: drop-shadow(0 0 4px var(--neon-blue-glow));
 }

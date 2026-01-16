@@ -5,99 +5,111 @@
   z-index: 1;
 }
 
-/* Sidebar - Soft Modern with Memphis accents */
+/* Sidebar - Cyberpunk style with neon accents */
 .sidebar {
   width: 280px;
   background: var(--bg-panel);
-  border-right: 1px solid var(--border-light);
+  border-right: 2px solid var(--neon-blue);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   position: relative;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-neon-blue);
   overflow: hidden;
 }
 
-/* Decorative gradient top bar */
+/* Neon top bar with animation */
 .sidebar::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
-/* Memphis decorative circle */
+/* Scanline effect */
 .sidebar::after {
   content: '';
   position: absolute;
-  bottom: 40px;
-  right: -30px;
-  width: 100px;
-  height: 100px;
-  background: var(--accent-blue-dim);
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--pattern-scanlines);
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.3;
 }
 
 .logo {
-  padding: 28px 24px;
-  border-bottom: 1px solid var(--border-light);
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border-neon-blue);
   position: relative;
+  z-index: 1;
 }
 
 .logoContent {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .logoIcon {
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 20px;
   color: var(--text-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-colored-blue);
-  transition: transform 0.3s var(--ease-bounce);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-neon-blue);
+  transition: all 0.3s var(--ease-cyber);
+  border: 1px solid var(--neon-blue-bright);
 }
 
 .logoIcon:hover {
-  transform: rotate(-5deg) scale(1.05);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-neon-pink);
+  animation: glitch 0.3s ease-in-out;
 }
 
 .logoText {
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .logoText span {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .logoSubtext {
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 10px;
+  color: var(--matrix-green);
   margin-top: 2px;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
 }
 
 .nav {
   flex: 1;
-  padding: 20px 0;
+  padding: 16px 0;
   overflow-y: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .navSection {
@@ -105,49 +117,55 @@
 }
 
 .navSectionTitle {
-  padding: 12px 24px;
+  padding: 12px 20px;
   margin-bottom: 4px;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--text-muted);
+  letter-spacing: 2px;
+  color: var(--neon-blue);
   display: flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--font-display);
 }
 
 .navSectionTitle::before {
   content: '';
-  width: 16px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-  border-radius: var(--radius-full);
+  width: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-blue), transparent);
+  box-shadow: 0 0 5px var(--neon-blue-glow);
 }
 
 .navItem {
   display: flex;
   align-items: center;
-  padding: 12px 24px;
+  padding: 10px 20px;
   color: var(--text-secondary);
-  transition: all 0.25s var(--ease-bounce);
+  transition: all 0.2s var(--ease-cyber);
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
   position: relative;
-  margin: 4px 12px;
-  border-radius: var(--radius-lg);
+  margin: 2px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
 }
 
 .navItem:hover {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  background: var(--neon-blue-dim);
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
   transform: translateX(4px);
+  box-shadow: inset 0 0 10px var(--neon-blue-dim);
 }
 
 .navItem.active {
-  background: linear-gradient(135deg, var(--accent-blue-dim), var(--accent-green-dim));
-  color: var(--accent-blue);
+  background: var(--neon-blue-dim);
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .navItem.active::before {
@@ -156,49 +174,55 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 4px;
-  height: 24px;
-  background: linear-gradient(180deg, var(--accent-blue), var(--accent-green));
-  border-radius: var(--radius-full);
+  width: 3px;
+  height: 20px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 .navIcon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   margin-right: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 16px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-md);
-  transition: all 0.25s var(--ease-bounce);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s var(--ease-cyber);
+  border: 1px solid var(--border-light);
 }
 
 .navItem:hover .navIcon {
-  background: var(--bg-tertiary);
+  background: var(--neon-blue-dim);
+  border-color: var(--neon-blue);
   transform: scale(1.05);
 }
 
 .navItem.active .navIcon {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  box-shadow: var(--shadow-colored-blue);
+  border-color: var(--neon-blue-bright);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .navLabel {
   flex: 1;
+  font-family: var(--font-body);
 }
 
 .navBadge {
-  font-size: 10px;
-  padding: 4px 10px;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  font-size: 9px;
+  padding: 3px 8px;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
   color: var(--text-light);
-  font-weight: 700;
-  border-radius: var(--radius-full);
+  font-weight: 800;
+  border-radius: var(--radius-sm);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  font-family: var(--font-display);
+  box-shadow: 0 0 10px var(--neon-pink-glow);
 }
 
 /* Main content area */
@@ -211,18 +235,30 @@
   background: var(--bg-secondary);
 }
 
-/* Header - Soft with playful elements */
+/* Header - Cyberpunk style */
 .header {
-  height: 76px;
+  height: 72px;
   background: var(--bg-panel);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 2px solid var(--neon-blue);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
   flex-shrink: 0;
   position: relative;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-neon-blue);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-pink), transparent);
+  animation: shimmer 2s linear infinite;
+  background-size: 200% 100%;
 }
 
 .headerLeft {
@@ -233,103 +269,111 @@
 
 .headerTitle {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 800;
   color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .headerBreadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
+  font-family: var(--font-mono);
 }
 
 .headerBreadcrumb span {
-  color: var(--accent-blue);
-  font-weight: 600;
+  color: var(--neon-blue);
+  font-weight: 700;
 }
 
-/* Viewport indicator - Playful badges */
+/* Viewport indicator - Cyberpunk badges */
 .viewport {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .viewportItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
+  gap: 8px;
+  padding: 8px 14px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  transition: all 0.25s var(--ease-bounce);
-  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s var(--ease-cyber);
+  border: 1px solid var(--border-neon-blue);
+  box-shadow: inset 0 0 10px var(--neon-blue-dim);
 }
 
 .viewportItem:hover {
-  background: var(--bg-tertiary);
+  background: var(--neon-blue-dim);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .viewportIcon {
-  font-size: 16px;
-  color: var(--accent-blue);
+  font-size: 14px;
+  color: var(--neon-blue);
 }
 
 .viewportLabel {
-  font-size: 10px;
+  font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 800;
+  font-family: var(--font-display);
 }
 
 .viewportValue {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--neon-blue);
 }
 
 .viewportDivider {
   width: 1px;
-  height: 28px;
-  background: var(--border-medium);
-  border-radius: var(--radius-full);
+  height: 24px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 5px var(--neon-blue-glow);
 }
 
 .deviceBadge {
-  padding: 10px 18px;
-  background: var(--accent-green-dim);
-  border: 2px solid var(--accent-green);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent-green);
+  padding: 8px 16px;
+  background: var(--matrix-green-dim);
+  border: 2px solid var(--matrix-green);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--matrix-green);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   display: flex;
   align-items: center;
   gap: 8px;
-  border-radius: var(--radius-full);
-  transition: all 0.25s var(--ease-bounce);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s var(--ease-cyber);
+  font-family: var(--font-display);
+  box-shadow: 0 0 10px var(--matrix-green-dim);
 }
 
 .deviceBadge:hover {
   transform: scale(1.02);
-  box-shadow: var(--shadow-colored-green);
+  box-shadow: var(--shadow-matrix);
 }
 
 .deviceDot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent-green);
+  width: 6px;
+  height: 6px;
+  background: var(--matrix-green);
   border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
+  animation: neonPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 5px var(--matrix-green-glow);
 }
 
 /* Content area */
@@ -338,11 +382,12 @@
   overflow: auto;
   padding: 32px;
   animation: fadeIn 0.4s var(--ease-smooth);
+  position: relative;
 }
 
 /* Page transition */
 .pageEnter {
-  animation: fadeInUp 0.5s var(--ease-bounce);
+  animation: fadeInUp 0.5s var(--ease-cyber);
 }
 
 /* Responsive adjustments */
@@ -366,7 +411,7 @@
   }
 
   .navItem {
-    margin: 4px 8px;
-    padding: 10px 16px;
+    margin: 2px 8px;
+    padding: 8px 16px;
   }
 }

@@ -4,82 +4,87 @@
   animation: fadeIn 0.5s var(--ease-smooth);
 }
 
-/* Hero Section - Soft Modern with Memphis shapes */
+/* Hero Section - Cyberpunk style */
 .hero {
   text-align: center;
-  padding: 80px 48px;
+  padding: 72px 48px;
   margin-bottom: 48px;
   position: relative;
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-xl);
+  border: 2px solid var(--neon-blue);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-neon-blue);
 }
 
-/* Memphis decorative shapes */
+/* Neon glow effects */
 .hero::before {
   content: '';
   position: absolute;
   top: 40px;
   left: 40px;
-  width: 80px;
-  height: 80px;
-  background: var(--accent-blue-dim);
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--neon-blue-glow) 0%, transparent 70%);
   border-radius: 50%;
-  animation: float 6s ease-in-out infinite;
+  animation: neonPulse 4s ease-in-out infinite;
+  filter: blur(30px);
 }
 
 .hero::after {
   content: '';
   position: absolute;
-  bottom: 60px;
-  right: 60px;
-  width: 60px;
-  height: 60px;
-  background: var(--accent-green-dim);
-  border-radius: var(--radius-md);
-  transform: rotate(15deg);
-  animation: float 8s ease-in-out infinite reverse;
+  bottom: 40px;
+  right: 40px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, var(--neon-pink-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: neonPulse 4s ease-in-out infinite 2s;
+  filter: blur(30px);
 }
 
 .heroTitle {
   font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 700;
+  font-size: 48px;
+  font-weight: 900;
   margin-bottom: 20px;
   position: relative;
   display: inline-block;
   color: var(--text-primary);
   z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 .heroTitle span {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   position: relative;
+  text-shadow: 0 0 30px var(--neon-blue-glow);
 }
 
 .heroSubtitle {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto;
   line-height: 1.8;
-  font-weight: 500;
+  font-weight: 600;
   position: relative;
   z-index: 1;
+  font-family: var(--font-body);
 }
 
 .heroStats {
   display: flex;
   justify-content: center;
-  gap: 40px;
+  gap: 32px;
   margin-top: 48px;
   padding-top: 40px;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--neon-blue);
   position: relative;
   z-index: 1;
 }
@@ -88,32 +93,37 @@
   text-align: center;
   padding: 20px 32px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  transition: all 0.3s var(--ease-bounce);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s var(--ease-cyber);
+  border: 1px solid var(--border-light);
 }
 
 .heroStat:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: var(--neon-blue);
 }
 
 .heroStat:nth-child(1):hover {
-  background: var(--accent-blue-dim);
+  background: var(--neon-blue-dim);
+  border-color: var(--neon-blue);
 }
 
 .heroStat:nth-child(2):hover {
-  background: var(--accent-green-dim);
+  background: var(--neon-pink-dim);
+  border-color: var(--neon-pink);
 }
 
 .heroStat:nth-child(3):hover {
-  background: var(--memphis-purple-dim);
+  background: var(--matrix-green-dim);
+  border-color: var(--matrix-green);
 }
 
 .heroStatValue {
   font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  font-size: 40px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -121,22 +131,23 @@
 }
 
 .heroStatLabel {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 1.5px;
   margin-top: 8px;
-  font-weight: 700;
+  font-weight: 800;
+  font-family: var(--font-display);
 }
 
-/* Section Title - Playful style */
+/* Section Title - Cyberpunk style */
 .sectionHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 28px;
   padding-bottom: 16px;
-  border-bottom: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--neon-blue);
   position: relative;
 }
 
@@ -145,43 +156,48 @@
   position: absolute;
   bottom: -2px;
   left: 0;
-  width: 100px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-  border-radius: var(--radius-full);
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), transparent);
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 900;
   color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .sectionTitle::before {
   content: '';
   width: 8px;
   height: 8px;
-  background: var(--accent-blue);
+  background: var(--neon-blue);
   border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
+  animation: neonPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 .sectionBadge {
-  font-size: 11px;
-  padding: 8px 16px;
-  background: linear-gradient(135deg, var(--accent-blue-dim), var(--accent-green-dim));
-  color: var(--accent-blue);
-  font-weight: 700;
+  font-size: 10px;
+  padding: 6px 14px;
+  background: var(--neon-blue-dim);
+  color: var(--neon-blue);
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neon-blue);
+  font-family: var(--font-display);
 }
 
-/* Solution Cards Grid - Soft with playful hover */
+/* Solution Cards Grid - Cyberpunk style */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -191,13 +207,13 @@
 
 .card {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--border-light);
   padding: 28px;
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
 
@@ -207,31 +223,31 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s var(--ease-bounce);
+  transition: transform 0.3s var(--ease-cyber);
 }
 
-/* Memphis shape on hover */
+/* Scanline effect on hover */
 .card::after {
   content: '';
   position: absolute;
-  bottom: -40px;
-  right: -40px;
-  width: 100px;
-  height: 100px;
-  background: var(--accent-blue-dim);
-  border-radius: 50%;
-  transition: all 0.4s var(--ease-bounce);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--pattern-scanlines);
   opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 
 .card:hover {
-  border-color: var(--accent-blue);
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--neon-blue);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .card:hover::before {
@@ -239,8 +255,6 @@
 }
 
 .card:hover::after {
-  bottom: -20px;
-  right: -20px;
   opacity: 0.5;
 }
 
@@ -254,44 +268,50 @@
 }
 
 .cardIcon {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 22px;
   background: var(--bg-secondary);
-  color: var(--accent-blue);
-  border-radius: var(--radius-lg);
-  transition: all 0.35s var(--ease-bounce);
+  color: var(--neon-blue);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s var(--ease-cyber);
+  border: 1px solid var(--border-light);
 }
 
 .card:hover .cardIcon {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  transform: rotate(-5deg) scale(1.1);
-  box-shadow: var(--shadow-colored-blue);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: var(--neon-blue-bright);
 }
 
 .cardBadge {
-  font-size: 10px;
-  padding: 6px 12px;
-  background: var(--accent-green-dim);
-  color: var(--accent-green);
-  font-weight: 700;
+  font-size: 9px;
+  padding: 5px 10px;
+  background: var(--matrix-green-dim);
+  color: var(--matrix-green);
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--matrix-green);
+  font-family: var(--font-display);
 }
 
 .cardTitle {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 10px;
   position: relative;
   z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .cardDesc {
@@ -301,6 +321,7 @@
   margin-bottom: 18px;
   position: relative;
   z-index: 1;
+  font-weight: 500;
 }
 
 .cardTags {
@@ -312,69 +333,77 @@
 }
 
 .tag {
-  padding: 6px 14px;
+  padding: 5px 12px;
   background: var(--bg-secondary);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
-  border-radius: var(--radius-full);
-  transition: all 0.25s var(--ease-bounce);
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s var(--ease-cyber);
+  font-weight: 700;
+  border: 1px solid var(--border-light);
+  font-family: var(--font-mono);
 }
 
 .tag:hover {
-  background: var(--accent-blue-dim);
-  color: var(--accent-blue);
+  background: var(--neon-blue-dim);
+  color: var(--neon-blue);
+  border-color: var(--neon-blue);
   transform: translateY(-2px);
 }
 
 .tag.pro {
-  background: var(--accent-green-dim);
-  color: var(--accent-green);
+  background: var(--matrix-green-dim);
+  color: var(--matrix-green);
+  border-color: var(--matrix-green);
 }
 
 .tag.con {
-  background: var(--accent-danger-dim);
-  color: var(--accent-danger);
+  background: var(--neon-pink-dim);
+  color: var(--neon-pink);
+  border-color: var(--neon-pink);
 }
 
 .cardArrow {
   position: absolute;
   bottom: 24px;
   right: 24px;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   background: var(--bg-secondary);
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
   opacity: 0;
   transform: translateX(-10px);
   font-size: 14px;
   z-index: 1;
+  border: 1px solid var(--border-light);
 }
 
 .card:hover .cardArrow {
   opacity: 1;
   transform: translateX(0);
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
+  border-color: var(--neon-blue-bright);
+  box-shadow: var(--shadow-neon-blue);
 }
 
-/* Comparison Table - Soft panels */
+/* Comparison Table - Cyberpunk style */
 .comparisonSection {
   margin-bottom: 48px;
 }
 
 .comparisonTable {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--neon-blue);
   padding: 28px;
   position: relative;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-neon-blue);
   overflow: hidden;
 }
 
@@ -384,8 +413,10 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
 .tableWrapper {
@@ -400,35 +431,35 @@
 
 .table th,
 .table td {
-  padding: 16px 20px;
+  padding: 14px 18px;
   text-align: left;
   border-bottom: 1px solid var(--border-light);
 }
 
 .table th {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  color: var(--neon-blue);
   background: var(--bg-secondary);
-  border-bottom: 2px solid var(--border-medium);
+  border-bottom: 2px solid var(--neon-blue);
   white-space: nowrap;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  font-family: var(--font-display);
 }
 
 .table td {
   color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .table tbody tr {
-  transition: all 0.25s var(--ease-bounce);
+  transition: all 0.2s var(--ease-cyber);
 }
 
 .table tbody tr:hover td {
-  background: var(--bg-secondary);
+  background: var(--neon-blue-dim);
   color: var(--text-primary);
 }
 
@@ -439,67 +470,74 @@
 .solutionName {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-weight: 700;
+  gap: 12px;
+  font-weight: 800;
   color: var(--text-primary);
+  font-family: var(--font-display);
 }
 
 .solutionIcon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  color: var(--accent-blue);
-  transition: all 0.25s var(--ease-bounce);
+  font-size: 16px;
+  color: var(--neon-blue);
+  transition: all 0.2s var(--ease-cyber);
+  border: 1px solid var(--border-light);
 }
 
 .table tbody tr:hover .solutionIcon {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
   transform: scale(1.1);
+  border-color: var(--neon-blue-bright);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .checkIcon {
-  color: var(--accent-green);
-  font-size: 18px;
+  color: var(--matrix-green);
+  font-size: 16px;
 }
 
 .crossIcon {
-  color: var(--accent-danger);
-  font-size: 18px;
+  color: var(--neon-pink);
+  font-size: 16px;
 }
 
 .partialIcon {
   color: var(--accent-warning);
-  font-size: 18px;
+  font-size: 16px;
 }
 
-/* Quick Start Section - Gradient CTA */
+/* Quick Start Section - Cyberpunk CTA */
 .quickStart {
   background: linear-gradient(135deg, var(--bg-ink), var(--bg-dark));
   padding: 56px 48px;
   text-align: center;
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--neon-blue);
+  box-shadow: var(--shadow-neon-blue);
 }
 
-/* Memphis shapes in CTA */
+/* Neon glow effects in CTA */
 .quickStart::before {
   content: '';
   position: absolute;
   top: 30px;
   left: 60px;
-  width: 100px;
-  height: 100px;
-  background: var(--accent-blue-medium);
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, var(--neon-blue-glow) 0%, transparent 70%);
   border-radius: 50%;
-  opacity: 0.3;
-  animation: float 7s ease-in-out infinite;
+  opacity: 0.4;
+  animation: neonPulse 5s ease-in-out infinite;
+  filter: blur(40px);
 }
 
 .quickStart::after {
@@ -507,31 +545,34 @@
   position: absolute;
   bottom: 40px;
   right: 80px;
-  width: 70px;
-  height: 70px;
-  background: var(--accent-green-medium);
-  border-radius: var(--radius-md);
-  transform: rotate(20deg);
-  opacity: 0.3;
-  animation: float 5s ease-in-out infinite reverse;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--neon-pink-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: neonPulse 5s ease-in-out infinite 2.5s;
+  filter: blur(40px);
 }
 
 .quickStartTitle {
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 900;
   color: var(--text-light);
   margin-bottom: 12px;
   position: relative;
   z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 .quickStartDesc {
-  font-size: 16px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: 32px;
   position: relative;
   z-index: 1;
+  font-weight: 600;
 }
 
 .quickStartButtons {
@@ -544,74 +585,84 @@
 }
 
 .primaryBtn {
-  padding: 16px 36px;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition: all 0.35s var(--ease-bounce);
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-colored-blue);
+  letter-spacing: 1px;
+  transition: all 0.3s var(--ease-cyber);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-neon-blue);
+  border: 1px solid var(--neon-blue-bright);
+  font-family: var(--font-display);
 }
 
 .primaryBtn:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 12px 32px rgba(79, 140, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-neon-pink), 0 0 30px var(--neon-blue-glow);
 }
 
 .secondaryBtn {
-  padding: 16px 36px;
+  padding: 14px 32px;
   background: transparent;
   color: var(--text-light);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.35s var(--ease-bounce);
-  border-radius: var(--radius-full);
+  letter-spacing: 1px;
+  border: 2px solid var(--neon-blue);
+  transition: all 0.3s var(--ease-cyber);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  box-shadow: inset 0 0 10px var(--neon-blue-dim);
 }
 
 .secondaryBtn:hover {
-  border-color: var(--text-light);
-  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--neon-pink);
+  background: var(--neon-blue-dim);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-neon-blue);
 }
 
-/* Category Tabs - Pill style */
+/* Category Tabs - Cyberpunk style */
 .categoryTabs {
   display: flex;
   gap: 8px;
   margin-bottom: 28px;
   padding: 6px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   width: fit-content;
+  border: 1px solid var(--border-light);
 }
 
 .categoryTab {
-  padding: 12px 24px;
-  font-size: 13px;
+  padding: 10px 20px;
+  font-size: 12px;
   color: var(--text-muted);
-  font-weight: 700;
-  transition: all 0.25s var(--ease-bounce);
+  font-weight: 800;
+  transition: all 0.2s var(--ease-cyber);
   position: relative;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .categoryTab:hover {
-  color: var(--text-primary);
+  color: var(--neon-blue);
 }
 
 .categoryTab.active {
-  background: var(--bg-panel);
-  color: var(--accent-blue);
-  box-shadow: var(--shadow-sm);
+  background: var(--neon-blue-dim);
+  color: var(--neon-blue);
+  border: 1px solid var(--neon-blue);
+  box-shadow: inset 0 0 10px var(--neon-blue-dim);
 }
 
-/* Feature highlights - Playful cards */
+/* Feature highlights - Cyberpunk cards */
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -621,12 +672,12 @@
 
 .feature {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--border-light);
   padding: 32px 24px;
   text-align: center;
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
   position: relative;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -634,66 +685,68 @@
   content: '';
   position: absolute;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
   opacity: 0;
-  transition: all 0.35s var(--ease-bounce);
+  transition: opacity 0.3s;
 }
 
 .feature:hover {
-  border-color: var(--accent-blue);
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--neon-blue);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .feature:hover::before {
   opacity: 1;
-  width: 100%;
 }
 
 .featureIcon {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   background: var(--bg-secondary);
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
+  font-size: 28px;
   margin: 0 auto 20px;
-  color: var(--accent-blue);
-  transition: all 0.35s var(--ease-bounce);
+  color: var(--neon-blue);
+  transition: all 0.3s var(--ease-cyber);
+  border: 1px solid var(--border-light);
 }
 
 .feature:hover .featureIcon {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  transform: scale(1.1) rotate(-5deg);
-  box-shadow: var(--shadow-colored-blue);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: var(--neon-blue-bright);
 }
 
 .featureTitle {
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .featureDesc {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
   line-height: 1.7;
+  font-weight: 600;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .heroTitle {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .heroStats {
@@ -702,7 +755,7 @@
   }
 
   .heroStatValue {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .features {
@@ -720,6 +773,5 @@
   .categoryTabs {
     flex-wrap: wrap;
     width: 100%;
-    border-radius: var(--radius-lg);
   }
 }

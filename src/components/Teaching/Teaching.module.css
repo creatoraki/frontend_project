@@ -1,11 +1,26 @@
-/* CodeBlock - Soft Modern Terminal with Memphis accents */
+/* CodeBlock - Cyberpunk Terminal */
 .codeBlock {
   background: var(--bg-ink);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   margin: 24px 0;
   position: relative;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-neon-blue);
+  border: 2px solid var(--neon-blue);
+}
+
+/* Neon top bar with shimmer animation */
+.codeBlock::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
+  z-index: 2;
 }
 
 .codeHeader {
@@ -13,8 +28,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 24px;
-  background: rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 217, 255, 0.08);
+  border-bottom: 1px solid var(--neon-blue);
+  position: relative;
+  z-index: 1;
 }
 
 .codeHeaderLeft {
@@ -32,65 +49,86 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  transition: transform 0.3s var(--ease-bounce);
+  transition: transform 0.3s var(--ease-cyber);
+  box-shadow: 0 0 10px currentColor;
 }
 
 .terminalDot:hover {
   transform: scale(1.2);
+  animation: neonPulse 1s ease-in-out infinite;
 }
 
 .terminalDot:nth-child(1) {
-  background: var(--memphis-coral);
+  background: var(--neon-pink);
 }
 
 .terminalDot:nth-child(2) {
-  background: var(--memphis-yellow);
+  background: var(--accent-warning);
 }
 
 .terminalDot:nth-child(3) {
-  background: var(--accent-green);
+  background: var(--matrix-green);
 }
 
 .codeTitle {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  color: var(--neon-blue);
   font-family: var(--font-mono);
-  font-weight: 500;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.codeTitle::before {
+  content: '//';
+  margin-right: 6px;
+  color: var(--neon-pink);
 }
 
 .codeLang {
-  font-size: 10px;
+  font-size: 9px;
   padding: 6px 14px;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
   text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 700;
-  border-radius: var(--radius-full);
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  border: 1px solid var(--neon-blue-bright);
+  box-shadow: 0 0 10px var(--neon-blue-glow);
 }
 
 .copyBtn {
   padding: 10px 18px;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 12px;
-  font-weight: 600;
-  transition: all 0.3s var(--ease-bounce);
-  border-radius: var(--radius-full);
+  background: rgba(0, 217, 255, 0.15);
+  color: var(--neon-blue);
+  font-size: 11px;
+  font-weight: 800;
+  transition: all 0.3s var(--ease-cyber);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   gap: 8px;
+  border: 1px solid var(--neon-blue);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .copyBtn:hover {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: var(--neon-blue-bright);
 }
 
 .copyBtn.copied {
-  background: var(--accent-green);
+  background: var(--matrix-green);
   color: var(--text-light);
+  border-color: var(--matrix-green);
+  box-shadow: var(--shadow-matrix);
 }
 
 .codeContent {
@@ -101,6 +139,7 @@
   line-height: 1.9;
   color: rgba(255, 255, 255, 0.9);
   position: relative;
+  background: var(--pattern-scanlines);
 }
 
 .codeContent pre {
@@ -113,28 +152,29 @@
   left: 0;
   top: 28px;
   padding-right: 20px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid var(--neon-blue);
   text-align: right;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--neon-blue);
   user-select: none;
   font-size: 13px;
   line-height: 1.9;
+  font-weight: 700;
 }
 
-/* Syntax highlighting - Playful Memphis colors */
-.keyword { color: var(--memphis-coral); }
-.string { color: var(--accent-green); }
-.number { color: var(--memphis-purple); }
-.comment { color: rgba(255, 255, 255, 0.4); font-style: italic; }
-.function { color: var(--accent-blue-light); }
-.property { color: var(--memphis-yellow); }
-.selector { color: var(--memphis-coral); }
-.value { color: var(--accent-green); }
-.tag { color: var(--memphis-coral); }
-.attr { color: var(--accent-blue-light); }
+/* Syntax highlighting - Cyberpunk neon colors */
+.keyword { color: var(--neon-pink); font-weight: 700; }
+.string { color: var(--matrix-green); }
+.number { color: var(--neon-blue-bright); }
+.comment { color: rgba(0, 217, 255, 0.5); font-style: italic; }
+.function { color: var(--neon-blue); font-weight: 700; }
+.property { color: var(--accent-warning); }
+.selector { color: var(--neon-pink); }
+.value { color: var(--matrix-green); }
+.tag { color: var(--neon-pink); font-weight: 700; }
+.attr { color: var(--neon-blue); }
 .operator { color: rgba(255, 255, 255, 0.9); }
 
-/* ProsConsTable - Soft Modern with playful accents */
+/* ProsConsTable - Cyberpunk comparison */
 .prosConsTable {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -145,21 +185,22 @@
 .prosSection,
 .consSection {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--border-light);
   padding: 32px;
   position: relative;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
 }
 
 .prosSection:hover,
 .consSection:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-neon-blue);
 }
 
+/* Neon top bar */
 .prosSection::before,
 .consSection::before {
   content: '';
@@ -167,54 +208,58 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  height: 3px;
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
 .prosSection::before {
-  background: linear-gradient(90deg, var(--accent-green), var(--accent-green-light));
+  background: linear-gradient(90deg, var(--matrix-green), var(--neon-blue));
 }
 
 .consSection::before {
-  background: linear-gradient(90deg, var(--accent-danger), var(--memphis-coral));
+  background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
 }
 
-/* Memphis decorative shapes */
-.prosSection::after {
-  content: '';
-  position: absolute;
-  bottom: -30px;
-  right: -30px;
-  width: 80px;
-  height: 80px;
-  background: var(--accent-green-dim);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
+/* Scanline effect */
+.prosSection::after,
 .consSection::after {
   content: '';
   position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 60px;
-  height: 60px;
-  background: var(--accent-danger-dim);
-  border-radius: var(--radius-md);
-  transform: rotate(15deg);
+  inset: 0;
+  background: var(--pattern-scanlines);
+  opacity: 0;
+  transition: opacity 0.3s;
   pointer-events: none;
+}
+
+.prosSection:hover::after,
+.consSection:hover::after {
+  opacity: 0.5;
+}
+
+.prosSection:hover {
+  border-color: var(--matrix-green);
+  box-shadow: var(--shadow-matrix);
+}
+
+.consSection:hover {
+  border-color: var(--neon-pink);
+  box-shadow: var(--shadow-neon-pink);
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 900;
   margin-bottom: 24px;
   display: flex;
   align-items: center;
   gap: 14px;
   position: relative;
   z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
 }
 
 .sectionIcon {
@@ -224,38 +269,45 @@
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  border-radius: var(--radius-lg);
-  transition: all 0.3s var(--ease-bounce);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s var(--ease-cyber);
+  border: 1px solid;
 }
 
 .prosSection .sectionIcon {
-  background: var(--accent-green-dim);
-  color: var(--accent-green);
+  background: var(--matrix-green-dim);
+  color: var(--matrix-green);
+  border-color: var(--matrix-green);
+  box-shadow: 0 0 10px var(--matrix-green-dim);
 }
 
 .consSection .sectionIcon {
-  background: var(--accent-danger-dim);
-  color: var(--accent-danger);
+  background: var(--neon-pink-dim);
+  color: var(--neon-pink);
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink-dim);
 }
 
 .prosSection:hover .sectionIcon {
-  background: var(--accent-green);
+  background: var(--matrix-green);
   color: var(--text-light);
-  transform: rotate(-5deg) scale(1.1);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-matrix);
 }
 
 .consSection:hover .sectionIcon {
-  background: var(--accent-danger);
+  background: var(--neon-pink);
   color: var(--text-light);
-  transform: rotate(5deg) scale(1.1);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-neon-pink);
 }
 
 .prosSection .sectionTitle {
-  color: var(--accent-green);
+  color: var(--matrix-green);
 }
 
 .consSection .sectionTitle {
-  color: var(--accent-danger);
+  color: var(--neon-pink);
 }
 
 .itemList {
@@ -271,9 +323,9 @@
   color: var(--text-secondary);
   line-height: 1.7;
   border-bottom: 1px solid var(--border-light);
-  transition: all 0.25s var(--ease-bounce);
+  transition: all 0.25s var(--ease-cyber);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .itemList li:last-child {
@@ -287,7 +339,7 @@
   margin-right: -16px;
   padding-left: 48px;
   padding-right: 16px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   transform: translateX(4px);
 }
 
@@ -299,73 +351,74 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  transition: transform 0.3s var(--ease-bounce);
+  transition: transform 0.3s var(--ease-cyber);
+  box-shadow: 0 0 10px currentColor;
 }
 
 .itemList li:hover::before {
   transform: scale(1.2);
+  animation: neonPulse 1s ease-in-out infinite;
 }
 
 .prosSection .itemList li::before {
-  background: var(--accent-green);
+  background: var(--matrix-green);
 }
 
 .consSection .itemList li::before {
-  background: var(--accent-danger);
+  background: var(--neon-pink);
 }
 
-/* PrincipleCard - Soft panel with Memphis flair */
+/* PrincipleCard - Cyberpunk info panel */
 .principleCard {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--neon-blue);
   padding: 36px;
   margin: 28px 0;
   position: relative;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-neon-blue);
   overflow: hidden;
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
 }
 
+/* Neon top bar with shimmer */
 .principleCard::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
-/* Memphis decorative circle */
+/* Scanline effect */
 .principleCard::after {
   content: '';
   position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 120px;
-  height: 120px;
-  background: var(--accent-blue-dim);
-  border-radius: 50%;
+  inset: 0;
+  background: var(--pattern-scanlines);
+  opacity: 0;
+  transition: opacity 0.3s;
   pointer-events: none;
-  transition: all 0.4s var(--ease-bounce);
 }
 
 .principleCard:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-neon-pink);
+  border-color: var(--neon-pink);
 }
 
 .principleCard:hover::after {
-  transform: scale(1.1);
+  opacity: 0.5;
 }
 
 .principleTitle {
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 900;
   color: var(--text-primary);
   margin-bottom: 20px;
   display: flex;
@@ -373,26 +426,30 @@
   gap: 16px;
   position: relative;
   z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .principleIcon {
   width: 52px;
   height: 52px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: var(--accent-blue);
-  transition: all 0.35s var(--ease-bounce);
+  color: var(--neon-blue);
+  transition: all 0.3s var(--ease-cyber);
+  border: 1px solid var(--border-light);
 }
 
 .principleCard:hover .principleIcon {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  transform: rotate(-5deg) scale(1.1);
-  box-shadow: var(--shadow-colored-blue);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: var(--neon-blue-bright);
 }
 
 .principleContent {
@@ -401,6 +458,7 @@
   font-size: 15px;
   position: relative;
   z-index: 1;
+  font-weight: 600;
 }
 
 .formula {
@@ -409,10 +467,12 @@
   margin: 24px 0;
   font-family: var(--font-mono);
   font-size: 15px;
-  color: var(--text-light);
-  border-radius: var(--radius-xl);
+  color: var(--matrix-green);
+  border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
+  border: 2px solid var(--matrix-green);
+  box-shadow: var(--shadow-matrix);
 }
 
 .formula::before {
@@ -420,112 +480,129 @@
   position: absolute;
   top: 10px;
   right: 16px;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: rgba(255, 255, 255, 0.3);
-  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--neon-blue);
+  font-weight: 800;
+  font-family: var(--font-display);
 }
 
 .formula::after {
   content: '';
   position: absolute;
-  bottom: -20px;
-  left: -20px;
-  width: 60px;
-  height: 60px;
-  background: var(--accent-blue-medium);
-  border-radius: 50%;
+  inset: 0;
+  background: var(--pattern-scanlines);
+  opacity: 0.3;
   pointer-events: none;
 }
 
-/* Tabs - Pill style navigation */
+/* Tabs - Cyberpunk navigation */
 .tabs {
   display: flex;
   gap: 8px;
   margin-bottom: 28px;
   padding: 6px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   width: fit-content;
+  border: 1px solid var(--border-light);
 }
 
 .tabItem {
   padding: 14px 28px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 12px;
   color: var(--text-muted);
-  transition: all 0.3s var(--ease-bounce);
+  font-weight: 800;
+  transition: all 0.2s var(--ease-cyber);
   position: relative;
   cursor: pointer;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
 }
 
 .tabItem:hover {
-  color: var(--text-primary);
-  background: var(--bg-tertiary);
+  color: var(--neon-blue);
+  background: var(--neon-blue-dim);
+  border-color: var(--neon-blue);
 }
 
 .tabItem.active {
-  background: var(--bg-panel);
-  color: var(--accent-blue);
-  box-shadow: var(--shadow-sm);
+  background: var(--neon-blue-dim);
+  color: var(--neon-blue);
+  border: 1px solid var(--neon-blue);
+  box-shadow: var(--shadow-neon-blue);
 }
 
-/* ScenarioCard - Soft status cards with playful borders */
+.tabItem.active::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+  box-shadow: 0 0 10px var(--neon-blue-glow);
+}
+
+/* ScenarioCard - Cyberpunk status cards */
 .scenarioCard {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--border-light);
   padding: 28px;
   margin: 20px 0;
   position: relative;
-  border-radius: var(--radius-xl);
-  border-left: 5px solid var(--accent-green);
+  border-radius: var(--radius-lg);
+  border-left: 5px solid var(--matrix-green);
   box-shadow: var(--shadow-sm);
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
   overflow: hidden;
 }
 
+/* Scanline effect */
 .scenarioCard::after {
   content: '';
   position: absolute;
-  bottom: -25px;
-  right: -25px;
-  width: 70px;
-  height: 70px;
-  background: var(--accent-green-dim);
-  border-radius: 50%;
+  inset: 0;
+  background: var(--pattern-scanlines);
+  opacity: 0;
+  transition: opacity 0.3s;
   pointer-events: none;
-  transition: all 0.4s var(--ease-bounce);
 }
 
 .scenarioCard:hover {
   transform: translateX(8px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-matrix);
+  border-color: var(--matrix-green);
 }
 
 .scenarioCard:hover::after {
-  transform: scale(1.2);
+  opacity: 0.5;
 }
 
 .scenarioTitle {
-  font-size: 11px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--accent-green);
+  color: var(--matrix-green);
   margin-bottom: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 800;
+  font-family: var(--font-display);
 }
 
 .scenarioTitle::before {
   content: '';
   width: 10px;
   height: 10px;
-  background: var(--accent-green);
+  background: var(--matrix-green);
   border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
+  animation: neonPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--matrix-green-glow);
 }
 
 .scenarioContent {
@@ -538,43 +615,45 @@
 }
 
 .notForCard {
-  border-left-color: var(--accent-danger);
+  border-left-color: var(--neon-pink);
 }
 
-.notForCard::after {
-  background: var(--accent-danger-dim);
-  border-radius: var(--radius-md);
-  transform: rotate(15deg);
+.notForCard:hover {
+  box-shadow: var(--shadow-neon-pink);
+  border-color: var(--neon-pink);
 }
 
 .notForCard .scenarioTitle {
-  color: var(--accent-danger);
+  color: var(--neon-pink);
 }
 
 .notForCard .scenarioTitle::before {
-  background: var(--accent-danger);
+  background: var(--neon-pink);
+  box-shadow: 0 0 10px var(--neon-pink-glow);
 }
 
-/* DeviceSimulator - Soft frame with playful elements */
+/* DeviceSimulator - Cyberpunk frame */
 .deviceSimulator {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--neon-blue);
   padding: 28px;
   position: relative;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-neon-blue);
   overflow: hidden;
 }
 
+/* Neon top bar with shimmer */
 .deviceSimulator::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink), var(--matrix-green));
+  animation: shimmer 3s linear infinite;
+  background-size: 200% 100%;
 }
 
 .simulatorHeader {
@@ -583,14 +662,16 @@
   justify-content: space-between;
   margin-bottom: 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--neon-blue);
 }
 
 .simulatorTitle {
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 900;
   color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
 }
 
 .deviceSelector {
@@ -598,38 +679,46 @@
   gap: 0;
   padding: 4px;
   background: var(--bg-secondary);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
 }
 
 .deviceBtn {
   padding: 12px 20px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 700;
-  transition: all 0.3s var(--ease-bounce);
-  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  transition: all 0.3s var(--ease-cyber);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
 }
 
 .deviceBtn:hover {
-  color: var(--text-primary);
-  background: var(--bg-tertiary);
+  color: var(--neon-blue);
+  background: var(--neon-blue-dim);
+  border-color: var(--neon-blue);
 }
 
 .deviceBtn.active {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  box-shadow: var(--shadow-colored-blue);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: var(--neon-blue-bright);
 }
 
 .simulatorFrame {
   background: var(--bg-secondary);
-  border: 2px solid var(--border-medium);
-  border-radius: var(--radius-xl);
+  border: 2px solid var(--neon-blue);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: all 0.4s var(--ease-bounce);
+  transition: all 0.4s var(--ease-cyber);
   margin: 0 auto;
   position: relative;
+  box-shadow: inset 0 0 20px var(--neon-blue-dim);
 }
 
 .simulatorContent {
@@ -638,58 +727,62 @@
   overflow: auto;
 }
 
-/* Tip box - Playful info panel */
+/* Tip box - Cyberpunk info panel */
 .tipBox {
-  background: var(--accent-blue-dim);
-  border: 1px solid var(--accent-blue);
-  border-left: 5px solid var(--accent-blue);
+  background: var(--neon-blue-dim);
+  border: 2px solid var(--neon-blue);
+  border-left: 5px solid var(--neon-blue);
   padding: 24px 28px;
   margin: 24px 0;
   display: flex;
   gap: 18px;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
+  box-shadow: var(--shadow-neon-blue);
 }
 
+/* Scanline effect */
 .tipBox::after {
   content: '';
   position: absolute;
-  top: -30px;
-  right: -30px;
-  width: 80px;
-  height: 80px;
-  background: var(--accent-blue-medium);
-  border-radius: 50%;
+  inset: 0;
+  background: var(--pattern-scanlines);
+  opacity: 0.3;
   pointer-events: none;
 }
 
 .tipBox:hover {
   transform: translateX(4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-neon-pink);
+  border-color: var(--neon-pink);
 }
 
 .tipIcon {
   width: 44px;
   height: 44px;
   background: var(--bg-panel);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-blue);
+  color: var(--neon-blue);
   font-size: 20px;
   flex-shrink: 0;
-  transition: all 0.3s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
   position: relative;
   z-index: 1;
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue-dim);
 }
 
 .tipBox:hover .tipIcon {
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   color: var(--text-light);
-  transform: rotate(-5deg) scale(1.1);
+  transform: scale(1.1);
+  border-color: var(--neon-blue-bright);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .tipContent {
@@ -698,14 +791,17 @@
   font-size: 14px;
   position: relative;
   z-index: 1;
+  font-weight: 600;
 }
 
 .tipContent strong {
-  color: var(--accent-blue);
-  font-weight: 700;
+  color: var(--neon-blue);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-/* Comparison grid - Playful metrics cards */
+/* Comparison grid - Cyberpunk metrics cards */
 .comparisonGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -715,47 +811,45 @@
 
 .comparisonItem {
   background: var(--bg-panel);
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--border-light);
   padding: 28px;
   text-align: center;
-  transition: all 0.35s var(--ease-bounce);
+  transition: all 0.3s var(--ease-cyber);
   position: relative;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
+/* Neon top bar */
 .comparisonItem::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.35s var(--ease-bounce);
+  transition: transform 0.3s var(--ease-cyber);
 }
 
-/* Memphis decorative shape */
+/* Scanline effect */
 .comparisonItem::after {
   content: '';
   position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 50px;
-  height: 50px;
-  background: var(--accent-blue-dim);
-  border-radius: 50%;
-  pointer-events: none;
-  transition: all 0.4s var(--ease-bounce);
+  inset: 0;
+  background: var(--pattern-scanlines);
   opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 
 .comparisonItem:hover {
-  border-color: var(--accent-blue);
+  border-color: var(--neon-blue);
   transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-neon-blue);
 }
 
 .comparisonItem:hover::before {
@@ -763,28 +857,29 @@
 }
 
 .comparisonItem:hover::after {
-  opacity: 0.6;
-  bottom: -10px;
-  right: -10px;
+  opacity: 0.5;
 }
 
 .comparisonLabel {
-  font-size: 11px;
-  color: var(--text-muted);
+  font-size: 10px;
+  color: var(--neon-blue);
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 12px;
-  font-weight: 700;
+  font-weight: 800;
+  font-family: var(--font-display);
 }
 
 .comparisonValue {
   font-family: var(--font-display);
   font-size: 32px;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  position: relative;
+  z-index: 1;
 }
 
 /* Responsive */
@@ -796,7 +891,6 @@
   .tabs {
     flex-wrap: wrap;
     width: 100%;
-    border-radius: var(--radius-lg);
   }
 
   .tabItem {
