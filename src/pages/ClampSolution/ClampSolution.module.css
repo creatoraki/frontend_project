@@ -1,5 +1,6 @@
 .page {
-  max-width: 1400px;
+  width: 100%;
+  padding: clamp(20px, 3vw, 60px);
   margin: 0 auto;
 }
 
@@ -41,7 +42,52 @@
   color: #333;
 }
 
-/* clamp() 方案特定样式 - 所有尺寸使用 clamp */
+/* clamp() 方案特定样式 - 3x3 网格布局（所有尺寸使用 clamp）*/
+.clampGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 40px);
+  padding: clamp(20px, 3vw, 60px);
+  background: #f5f7fa;
+  border-radius: clamp(8px, 1vw, 16px);
+  min-height: 400px;
+}
+
+.clampGridItem {
+  padding: clamp(16px, 1.5vw, 32px);
+  border-radius: clamp(4px, 0.5vw, 12px);
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+@media (max-width: 1023px) {
+  .clampGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .clampGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 2400px) {
+  .clampGrid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 2400px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 3200px) {
+  .clampGrid {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 3000px;
+    margin: 0 auto;
+  }
+}
+
+/* 保留旧样式以防其他地方使用 */
 .clampDashboard {
   padding: clamp(16px, 3vw, 32px);
   background: #f5f7fa;

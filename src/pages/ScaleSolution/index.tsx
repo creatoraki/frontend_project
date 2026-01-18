@@ -1,5 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard, Formula } from '../../components/Teaching'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './ScaleSolution.module.css'
 
 const jsCode = `function setScale() {

@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard } from '../../components/Teaching'
-import { ChartPanel, DataTable } from '../../components/Dashboard'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './FlexboxSolution.module.css'
 
 const basicCode = `/* Flexbox 基础用法 */
@@ -119,41 +129,48 @@ export default function FlexboxSolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（Flexbox 实现）</span>
+            <span className={styles.demoTitle}>3x3 网格 Demo（Flexbox 实现）</span>
           </div>
-          <div className={styles.flexDashboard}>
-            <div className={styles.flexStats}>
-              <div className={styles.flexStatCard}>
-                <div className={styles.flexStatTitle}>总用户数</div>
-                <div className={styles.flexStatValue}>128,456</div>
-              </div>
-              <div className={styles.flexStatCard}>
-                <div className={styles.flexStatTitle}>活跃用户</div>
-                <div className={styles.flexStatValue}>45,678</div>
-              </div>
-              <div className={styles.flexStatCard}>
-                <div className={styles.flexStatTitle}>转化率</div>
-                <div className={styles.flexStatValue}>23.5%</div>
-              </div>
-              <div className={styles.flexStatCard}>
-                <div className={styles.flexStatTitle}>总收入</div>
-                <div className={styles.flexStatValue}>¥1.2M</div>
-              </div>
+          <div className={styles.flexGrid}>
+            <div className={styles.flexGridItem}>
+              <StatCard title="总用户数" value="128,456" variant="blue" />
             </div>
-            <div className={styles.flexCharts}>
-              <div className={styles.flexChart}>
-                <ChartPanel title="趋势图" />
-              </div>
-              <div className={styles.flexChart}>
-                <ChartPanel title="分布图" data={[30, 45, 25, 60, 35, 50]} />
-              </div>
+            <div className={styles.flexGridItem}>
+              <ProgressBar label="系统性能" value={87} variant="blue" />
             </div>
-            <div className={styles.flexTable}>
-              <DataTable title="详细数据" />
+            <div className={styles.flexGridItem}>
+              <AvatarList avatars={['A', 'B', 'C', 'D', 'E', 'F']} variant="pink" />
+            </div>
+            <div className={styles.flexGridItem}>
+              <MiniChart data={[30, 45, 25, 60, 35, 50, 40, 55]} variant="blue" />
+            </div>
+            <div className={styles.flexGridItem}>
+              <TagCloud
+                tags={['Flex', 'Wrap', 'Grow', 'Shrink', 'Basis', 'Responsive', 'Layout', 'Adaptive']}
+                variant="pink"
+              />
+            </div>
+            <div className={styles.flexGridItem}>
+              <IconButtonGroup icons={['⚡', '🎨', '🚀', '💎', '🔥']} variant="blue" />
+            </div>
+            <div className={styles.flexGridItem}>
+              <NotificationCard
+                icon="📢"
+                title="弹性布局"
+                description="使用 flex-wrap 实现自动换行"
+                time="刚刚"
+                variant="green"
+              />
+            </div>
+            <div className={styles.flexGridItem}>
+              <RatingStars rating={4.6} variant="pink" />
+            </div>
+            <div className={styles.flexGridItem}>
+              <StatusIndicator status="弹性伸缩" shape="circle" variant="green" />
             </div>
           </div>
           <p style={{ marginTop: 16, color: '#999', fontSize: 13 }}>
-            提示：调整浏览器窗口大小，观察卡片的弹性伸缩和自动换行效果
+            提示：调整浏览器窗口大小，观察 Flexbox 的弹性伸缩和自动换行效果（flex-wrap + flex-basis）
           </p>
         </div>
       )}

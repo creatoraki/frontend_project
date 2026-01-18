@@ -1,5 +1,6 @@
 .page {
-  max-width: 1400px;
+  width: 100%;
+  padding: clamp(20px, 3vw, 60px);
   margin: 0 auto;
 }
 
@@ -41,7 +42,53 @@
   color: #333;
 }
 
-/* 媒体查询方案特定样式 */
+/* 媒体查询方案特定样式 - 3x3 网格布局 */
+.mqGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  min-height: 400px;
+}
+
+/* 低于 1080P 的响应式断点 */
+@media (max-width: 1599px) {
+  .mqGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mqGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+}
+
+/* 高于 1080P 的响应式断点 */
+@media (min-width: 2400px) {
+  .mqGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: 2400px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 3200px) {
+  .mqGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    max-width: 3000px;
+    margin: 0 auto;
+  }
+}
+
+/* 保留旧样式以防其他地方使用 */
 .mqDashboard {
   padding: 24px;
   background: #f5f7fa;

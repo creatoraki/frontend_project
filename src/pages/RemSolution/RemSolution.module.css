@@ -1,5 +1,6 @@
 .page {
-  max-width: 1400px;
+  width: 100%;
+  padding: clamp(20px, 3vw, 60px);
   margin: 0 auto;
   animation: fadeIn 0.5s var(--ease-out-expo);
 }
@@ -135,6 +136,51 @@
   border-radius: 12px;
 }
 
+/* rem 方案特定样式 - 3x3 网格布局（使用 rem 单位） */
+.remGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.24rem; /* 24px in 1920px design */
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1599px) {
+  .remGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.2rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .remGrid {
+    grid-template-columns: 1fr;
+    gap: 0.16rem;
+  }
+}
+
+@media (min-width: 2400px) {
+  .remDashboard {
+    max-width: 24rem; /* 2400px */
+    margin: 0 auto;
+  }
+  .remGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.32rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  .remDashboard {
+    max-width: 30rem; /* 3000px */
+  }
+  .remGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+}
+
+/* 保留旧样式以防其他地方使用 */
 .remStats {
   display: flex;
   gap: 0.2rem;

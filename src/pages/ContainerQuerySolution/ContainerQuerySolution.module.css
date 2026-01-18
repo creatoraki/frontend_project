@@ -1,5 +1,6 @@
 .page {
-  max-width: 1400px;
+  width: 100%;
+  padding: clamp(20px, 3vw, 60px);
   margin: 0 auto;
 }
 
@@ -64,7 +65,55 @@
   min-width: 60px;
 }
 
-/* Container Queries 方案特定样式 */
+/* Container Queries 方案特定样式 - 3x3 网格布局 */
+.cqGridContainer {
+  container-type: inline-size;
+  container-name: grid;
+}
+
+.cqGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  min-height: 400px;
+}
+
+@container grid (max-width: 1200px) {
+  .cqGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@container grid (max-width: 700px) {
+  .cqGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@container grid (min-width: 2400px) {
+  .cqGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: 2400px;
+    margin: 0 auto;
+  }
+}
+
+@container grid (min-width: 3200px) {
+  .cqGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    max-width: 3000px;
+    margin: 0 auto;
+  }
+}
+
+/* 保留旧样式以防其他地方使用 */
 .cqDashboard {
   padding: 24px;
   background: #f5f7fa;

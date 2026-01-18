@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard } from '../../components/Teaching'
-import { ChartPanel, DataTable } from '../../components/Dashboard'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './GridSolution.module.css'
 
 const autoFitCode = `/* 使用 auto-fit + minmax 实现自适应网格 */
@@ -101,37 +111,30 @@ export default function GridSolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（CSS Grid 实现）</span>
+            <span className={styles.demoTitle}>3x3 网格 Demo（CSS Grid 实现）</span>
           </div>
-          <div className={styles.gridDashboard}>
-            <div className={styles.gridStatCard}>
-              <div className={styles.gridStatTitle}>总用户数</div>
-              <div className={styles.gridStatValue}>128,456</div>
-            </div>
-            <div className={styles.gridStatCard}>
-              <div className={styles.gridStatTitle}>活跃用户</div>
-              <div className={styles.gridStatValue}>45,678</div>
-            </div>
-            <div className={styles.gridStatCard}>
-              <div className={styles.gridStatTitle}>转化率</div>
-              <div className={styles.gridStatValue}>23.5%</div>
-            </div>
-            <div className={styles.gridStatCard}>
-              <div className={styles.gridStatTitle}>总收入</div>
-              <div className={styles.gridStatValue}>¥1.2M</div>
-            </div>
-            <div className={styles.gridChart}>
-              <ChartPanel title="趋势图（跨2列）" />
-            </div>
-            <div className={styles.gridChart}>
-              <ChartPanel title="分布图（跨2列）" data={[30, 45, 25, 60, 35, 50]} />
-            </div>
-            <div className={styles.gridTable}>
-              <DataTable title="详细数据（占满整行）" />
-            </div>
+          <div className={styles.gridGrid}>
+            <StatCard title="总用户数" value="128,456" variant="blue" />
+            <ProgressBar label="系统性能" value={87} variant="blue" />
+            <AvatarList avatars={['A', 'B', 'C', 'D', 'E', 'F']} variant="pink" />
+            <MiniChart data={[30, 45, 25, 60, 35, 50, 40, 55]} variant="blue" />
+            <TagCloud
+              tags={['Grid', 'Auto-fit', 'Minmax', 'Responsive', 'Layout', 'CSS', 'Flexible', 'Adaptive']}
+              variant="pink"
+            />
+            <IconButtonGroup icons={['⚡', '🎨', '🚀', '💎', '🔥']} variant="blue" />
+            <NotificationCard
+              icon="📢"
+              title="网格布局"
+              description="使用 auto-fit + minmax 实现自适应"
+              time="刚刚"
+              variant="green"
+            />
+            <RatingStars rating={4.8} variant="pink" />
+            <StatusIndicator status="自动调整列数" shape="circle" variant="green" />
           </div>
           <p style={{ marginTop: 16, color: '#999', fontSize: 13 }}>
-            提示：调整浏览器窗口大小，观察网格自动调整列数（使用 auto-fit + minmax）
+            提示：调整浏览器窗口大小，观察网格使用 auto-fit + minmax 自动调整列数（最小300px，自动填充）
           </p>
         </div>
       )}

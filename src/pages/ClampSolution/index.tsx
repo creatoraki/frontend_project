@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard } from '../../components/Teaching'
-import { ChartPanel, DataTable } from '../../components/Dashboard'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './ClampSolution.module.css'
 
 const basicCode = `/* clamp() 基础语法 */
@@ -109,41 +119,30 @@ export default function ClampSolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（clamp() 实现）</span>
+            <span className={styles.demoTitle}>3x3 网格 Demo（clamp() 实现）</span>
           </div>
-          <div className={styles.clampDashboard}>
-            <div className={styles.clampStats}>
-              <div className={styles.clampStatCard}>
-                <div className={styles.clampStatTitle}>总用户数</div>
-                <div className={styles.clampStatValue}>128,456</div>
-              </div>
-              <div className={styles.clampStatCard}>
-                <div className={styles.clampStatTitle}>活跃用户</div>
-                <div className={styles.clampStatValue}>45,678</div>
-              </div>
-              <div className={styles.clampStatCard}>
-                <div className={styles.clampStatTitle}>转化率</div>
-                <div className={styles.clampStatValue}>23.5%</div>
-              </div>
-              <div className={styles.clampStatCard}>
-                <div className={styles.clampStatTitle}>总收入</div>
-                <div className={styles.clampStatValue}>¥1.2M</div>
-              </div>
-            </div>
-            <div className={styles.clampCharts}>
-              <div className={styles.clampChart}>
-                <ChartPanel title="趋势图" />
-              </div>
-              <div className={styles.clampChart}>
-                <ChartPanel title="分布图" data={[30, 45, 25, 60, 35, 50]} />
-              </div>
-            </div>
-            <div className={styles.clampTable}>
-              <DataTable title="详细数据" />
-            </div>
+          <div className={styles.clampGrid}>
+            <StatCard title="总用户数" value="128,456" variant="blue" />
+            <ProgressBar label="系统性能" value={87} variant="blue" />
+            <AvatarList avatars={['A', 'B', 'C', 'D', 'E', 'F']} variant="pink" />
+            <MiniChart data={[30, 45, 25, 60, 35, 50, 40, 55]} variant="blue" />
+            <TagCloud
+              tags={['Clamp', 'Fluid', 'Smooth', 'Responsive', 'Min', 'Max', 'Preferred', 'Scale']}
+              variant="pink"
+            />
+            <IconButtonGroup icons={['⚡', '🎨', '🚀', '💎', '🔥']} variant="blue" />
+            <NotificationCard
+              icon="📢"
+              title="平滑缩放"
+              description="使用 clamp() 实现无断点过渡"
+              time="刚刚"
+              variant="green"
+            />
+            <RatingStars rating={4.9} variant="pink" />
+            <StatusIndicator status="流式响应" shape="circle" variant="green" />
           </div>
           <p style={{ marginTop: 16, color: '#999', fontSize: 13 }}>
-            提示：调整浏览器窗口大小，观察字体、间距、卡片尺寸的平滑变化（无断点跳跃）
+            提示：调整浏览器窗口大小，观察所有尺寸（字体、间距、圆角）的平滑变化（无断点跳跃）
           </p>
         </div>
       )}

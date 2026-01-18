@@ -1,5 +1,6 @@
 .page {
-  max-width: 1400px;
+  width: 100%;
+  padding: clamp(20px, 3vw, 60px);
   margin: 0 auto;
 }
 
@@ -41,7 +42,55 @@
   color: #333;
 }
 
-/* Flexbox 方案特定样式 */
+/* Flexbox 方案特定样式 - 3x3 网格布局 */
+.flexGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  min-height: 400px;
+}
+
+.flexGridItem {
+  flex: 1 1 calc(33.333% - 16px);
+  min-width: 280px;
+  max-width: 500px;
+}
+
+@media (max-width: 1023px) {
+  .flexGridItem {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .flexGridItem {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 2400px) {
+  .flexGrid {
+    max-width: 2400px;
+    margin: 0 auto;
+  }
+  .flexGridItem {
+    flex: 1 1 calc(25% - 18px);
+  }
+}
+
+@media (min-width: 3200px) {
+  .flexGrid {
+    max-width: 3000px;
+  }
+  .flexGridItem {
+    flex: 1 1 calc(20% - 19.2px);
+  }
+}
+
+/* 保留旧样式以防其他地方使用 */
 .flexDashboard {
   padding: 24px;
   background: #f5f7fa;

@@ -1,5 +1,6 @@
 .page {
-  max-width: 1400px;
+  width: 100%;
+  padding: clamp(20px, 3vw, 60px);
   margin: 0 auto;
 }
 
@@ -41,7 +42,41 @@
   color: #333;
 }
 
-/* Grid 方案特定样式 */
+/* Grid 方案特定样式 - 3x3 网格布局 */
+.gridGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  padding: 24px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  min-height: 400px;
+}
+
+/* 确保大屏至少 3 列 */
+@media (min-width: 1920px) {
+  .gridGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 2400px) {
+  .gridGrid {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 2400px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 3200px) {
+  .gridGrid {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 3000px;
+    margin: 0 auto;
+  }
+}
+
+/* 保留旧样式以防其他地方使用 */
 .gridDashboard {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

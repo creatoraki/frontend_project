@@ -1,6 +1,16 @@
 import { useState, useEffect } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard, Formula } from '../../components/Teaching'
-import { StatCard, ChartPanel, DataTable } from '../../components/Dashboard'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './RemSolution.module.css'
 
 const jsCode = `// 动态设置根字体大小
@@ -91,7 +101,7 @@ export default function RemSolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（rem 实现）</span>
+            <span className={styles.demoTitle}>3x3 网格 Demo（rem 实现）</span>
             <div className={styles.demoActions}>
               <span className={styles.actionBtn}>
                 当前根字体: {remBase}px
@@ -99,38 +109,29 @@ export default function RemSolution() {
             </div>
           </div>
           <div className={styles.remDashboard} style={{ fontSize: `${remBase}px` }}>
-            <div className={styles.remStats}>
-              <div className={styles.remStatCard}>
-                <div className={styles.remStatTitle}>总用户数</div>
-                <div className={styles.remStatValue}>128,456</div>
-              </div>
-              <div className={styles.remStatCard}>
-                <div className={styles.remStatTitle}>活跃用户</div>
-                <div className={styles.remStatValue}>45,678</div>
-              </div>
-              <div className={styles.remStatCard}>
-                <div className={styles.remStatTitle}>转化率</div>
-                <div className={styles.remStatValue}>23.5%</div>
-              </div>
-              <div className={styles.remStatCard}>
-                <div className={styles.remStatTitle}>总收入</div>
-                <div className={styles.remStatValue}>¥1.2M</div>
-              </div>
-            </div>
-            <div className={styles.remCharts}>
-              <div className={styles.remChart}>
-                <ChartPanel title="趋势图" />
-              </div>
-              <div className={styles.remChart}>
-                <ChartPanel title="分布图" data={[30, 45, 25, 60, 35, 50]} />
-              </div>
-            </div>
-            <div className={styles.remTable}>
-              <DataTable title="详细数据" />
+            <div className={styles.remGrid}>
+              <StatCard title="总用户数" value="128,456" variant="blue" />
+              <ProgressBar label="系统性能" value={87} variant="blue" />
+              <AvatarList avatars={['A', 'B', 'C', 'D', 'E', 'F']} variant="pink" />
+              <MiniChart data={[30, 45, 25, 60, 35, 50, 40, 55]} variant="blue" />
+              <TagCloud
+                tags={['Rem', 'Scale', 'Ratio', 'Adaptive', 'Proportional', 'Dynamic', 'Root', 'Unit']}
+                variant="pink"
+              />
+              <IconButtonGroup icons={['⚡', '🎨', '🚀', '💎', '🔥']} variant="blue" />
+              <NotificationCard
+                icon="📢"
+                title="等比缩放"
+                description="基于根字体大小的相对单位适配"
+                time="刚刚"
+                variant="green"
+              />
+              <RatingStars rating={4.7} variant="pink" />
+              <StatusIndicator status="动态计算中" shape="circle" variant="green" />
             </div>
           </div>
           <div className={styles.demoTip}>
-            调整浏览器窗口大小，观察看板内容的等比缩放效果
+            调整浏览器窗口大小，观察看板内容的等比缩放效果（根字体大小会动态变化）
           </div>
         </div>
       )}

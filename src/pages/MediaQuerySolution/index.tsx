@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard } from '../../components/Teaching'
-import { ChartPanel, DataTable } from '../../components/Dashboard'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './MediaQuerySolution.module.css'
 
 const cssCode = `/* 移动优先策略 - 从小屏开始 */
@@ -122,41 +132,30 @@ export default function MediaQuerySolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（媒体查询实现）</span>
+            <span className={styles.demoTitle}>3x3 网格 Demo（媒体查询实现）</span>
           </div>
-          <div className={styles.mqDashboard}>
-            <div className={styles.mqStats}>
-              <div className={styles.mqStatCard}>
-                <div className={styles.mqStatTitle}>总用户数</div>
-                <div className={styles.mqStatValue}>128,456</div>
-              </div>
-              <div className={styles.mqStatCard}>
-                <div className={styles.mqStatTitle}>活跃用户</div>
-                <div className={styles.mqStatValue}>45,678</div>
-              </div>
-              <div className={styles.mqStatCard}>
-                <div className={styles.mqStatTitle}>转化率</div>
-                <div className={styles.mqStatValue}>23.5%</div>
-              </div>
-              <div className={styles.mqStatCard}>
-                <div className={styles.mqStatTitle}>总收入</div>
-                <div className={styles.mqStatValue}>¥1.2M</div>
-              </div>
-            </div>
-            <div className={styles.mqCharts}>
-              <div className={styles.mqChart}>
-                <ChartPanel title="趋势图" />
-              </div>
-              <div className={styles.mqChart}>
-                <ChartPanel title="分布图" data={[30, 45, 25, 60, 35, 50]} />
-              </div>
-            </div>
-            <div className={styles.mqTable}>
-              <DataTable title="详细数据" />
-            </div>
+          <div className={styles.mqGrid}>
+            <StatCard title="总用户数" value="128,456" variant="blue" />
+            <ProgressBar label="系统性能" value={87} variant="blue" />
+            <AvatarList avatars={['A', 'B', 'C', 'D', 'E', 'F']} variant="pink" />
+            <MiniChart data={[30, 45, 25, 60, 35, 50, 40, 55]} variant="blue" />
+            <TagCloud
+              tags={['React', 'TypeScript', 'CSS', 'Vite', 'Grid', 'Responsive', 'Cyberpunk', 'UI']}
+              variant="pink"
+            />
+            <IconButtonGroup icons={['⚡', '🎨', '🚀', '💎', '🔥']} variant="blue" />
+            <NotificationCard
+              icon="📢"
+              title="系统更新"
+              description="新版本已发布，包含多项性能优化"
+              time="2分钟前"
+              variant="green"
+            />
+            <RatingStars rating={4.5} variant="pink" />
+            <StatusIndicator status="系统运行正常" shape="circle" variant="green" />
           </div>
           <p style={{ marginTop: 16, color: '#999', fontSize: 13 }}>
-            提示：调整浏览器窗口大小，观察布局在不同断点下的变化（卡片从4列→2列→1列）
+            提示：调整浏览器窗口大小，观察 3x3 网格在不同断点下的变化（3列→2列→1列，超宽屏→4列→5列）
           </p>
         </div>
       )}

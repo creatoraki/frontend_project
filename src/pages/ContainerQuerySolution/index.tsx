@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard } from '../../components/Teaching'
-import { DataTable } from '../../components/Dashboard'
+import {
+  StatCard,
+  ProgressBar,
+  AvatarList,
+  MiniChart,
+  TagCloud,
+  IconButtonGroup,
+  NotificationCard,
+  RatingStars,
+  StatusIndicator,
+} from '../../components/GridDemo'
 import styles from './ContainerQuerySolution.module.css'
 
 const basicCode = `/* Container Queries 基础用法 */
@@ -143,7 +153,6 @@ const prosConsData = {
 
 export default function ContainerQuerySolution() {
   const [activeTab, setActiveTab] = useState('demo')
-  const [containerWidth, setContainerWidth] = useState(100)
 
   return (
     <div className={styles.page}>
@@ -165,95 +174,32 @@ export default function ContainerQuerySolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（Container Queries 实现）</span>
-            <div className={styles.sliderContainer}>
-              <span className={styles.sliderLabel}>容器宽度:</span>
-              <input
-                type="range"
-                min="30"
-                max="100"
-                value={containerWidth}
-                onChange={(e) => setContainerWidth(Number(e.target.value))}
-                className={styles.slider}
-              />
-              <span className={styles.sliderValue}>{containerWidth}%</span>
-            </div>
+            <span className={styles.demoTitle}>3x3 网格 Demo（容器查询实现）</span>
           </div>
-          <div className={styles.cqDashboard} style={{ width: `${containerWidth}%` }}>
-            <div className={styles.cqStats}>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>总用户数</div>
-                  <div className={styles.cqStatValue}>128,456</div>
-                  <div className={styles.cqStatTrend}>↑ 12.5%</div>
-                </div>
-              </div>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>活跃用户</div>
-                  <div className={styles.cqStatValue}>45,678</div>
-                  <div className={styles.cqStatTrend}>↑ 8.3%</div>
-                </div>
-              </div>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>转化率</div>
-                  <div className={styles.cqStatValue}>23.5%</div>
-                  <div className={styles.cqStatTrend}>↑ 2.1%</div>
-                </div>
-              </div>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>总收入</div>
-                  <div className={styles.cqStatValue}>¥1.2M</div>
-                  <div className={styles.cqStatTrend}>↑ 15.7%</div>
-                </div>
-              </div>
-            </div>
-            <div className={styles.cqCharts}>
-              <div className={styles.cqChart}>
-                <div className={styles.cqChartInner}>
-                  <div className={styles.cqChartTitle}>趋势图</div>
-                  <div className={styles.cqChartContent}>
-                    <div className={styles.cqChartMain}>图表区域</div>
-                    <div className={styles.cqChartLegend}>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#4fc3f7' }} />
-                        <span>访问量</span>
-                      </div>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#66bb6a' }} />
-                        <span>转化量</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cqChart}>
-                <div className={styles.cqChartInner}>
-                  <div className={styles.cqChartTitle}>分布图</div>
-                  <div className={styles.cqChartContent}>
-                    <div className={styles.cqChartMain}>图表区域</div>
-                    <div className={styles.cqChartLegend}>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#ff7043' }} />
-                        <span>移动端</span>
-                      </div>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#ab47bc' }} />
-                        <span>桌面端</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className={styles.cqTable}>
-              <DataTable title="详细数据" />
+          <div className={styles.cqGridContainer}>
+            <div className={styles.cqGrid}>
+              <StatCard title="总用户数" value="128,456" variant="blue" />
+              <ProgressBar label="系统性能" value={87} variant="blue" />
+              <AvatarList avatars={['A', 'B', 'C', 'D', 'E', 'F']} variant="pink" />
+              <MiniChart data={[30, 45, 25, 60, 35, 50, 40, 55]} variant="blue" />
+              <TagCloud
+                tags={['Container', 'Query', 'Responsive', 'Component', 'Modular', 'Adaptive', 'CSS', 'Modern']}
+                variant="pink"
+              />
+              <IconButtonGroup icons={['⚡', '🎨', '🚀', '💎', '🔥']} variant="blue" />
+              <NotificationCard
+                icon="📢"
+                title="容器查询"
+                description="基于容器尺寸而非视口尺寸响应"
+                time="刚刚"
+                variant="green"
+              />
+              <RatingStars rating={4.8} variant="pink" />
+              <StatusIndicator status="组件级响应" shape="circle" variant="green" />
             </div>
           </div>
           <p style={{ marginTop: 16, color: '#999', fontSize: 13 }}>
-            提示：拖动滑块调整容器宽度，观察卡片和图表根据容器大小自动调整布局（趋势指标显示/隐藏、图例显示/隐藏）
+            提示：调整浏览器窗口大小，观察容器查询如何根据容器尺寸（而非视口尺寸）调整网格布局
           </p>
         </div>
       )}
