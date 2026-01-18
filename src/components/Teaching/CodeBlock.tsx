@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import styles from './Teaching.module.css'
 
 interface CodeBlockProps {
@@ -16,29 +18,23 @@ export function CodeBlock({ code, language = 'javascript', title }: CodeBlockPro
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const highlightCode = (code: string, lang: string) => {
-    let highlighted = code
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-
-    if (lang === 'css') {
-      highlighted = highlighted
-        .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="comment">$1</span>')
-        .replace(/([.#][\w-]+)(?=\s*\{)/g, '<span class="selector">$1</span>')
-        .replace(/([\w-]+)(?=\s*:)/g, '<span class="property">$1</span>')
-        .replace(/:\s*([^;{}]+)/g, ': <span class="value">$1</span>')
-    } else {
-      highlighted = highlighted
-        .replace(/(\/\/.*$)/gm, '<span class="comment">$1</span>')
-        .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="comment">$1</span>')
-        .replace(/\b(const|let|var|function|return|if|else|for|while|class|import|export|from|default|async|await)\b/g, '<span class="keyword">$1</span>')
-        .replace(/(['"`])(.*?)\1/g, '<span class="string">$1$2$1</span>')
-        .replace(/\b(\d+\.?\d*)\b/g, '<span class="number">$1</span>')
-        .replace(/(\w+)(?=\s*\()/g, '<span class="function">$1</span>')
+  // 自定义主题样式
+  const customStyle = {
+    ...vscDarkPlus,
+    'pre[class*="language-"]': {
+      ...vscDarkPlus['pre[class*="language-"]'],
+      background: 'transparent',
+      margin: 0,
+      padding: 0,
+      fontSize: '14px',
+      lineHeight: '1.6',
+    },
+    'code[class*="language-"]': {
+      ...vscDarkPlus['code[class*="language-"]'],
+      background: 'transparent',
+      fontSize: '14px',
+      lineHeight: '1.6',
     }
-
-    return highlighted
   }
 
   return (
@@ -50,7 +46,19 @@ export function CodeBlock({ code, language = 'javascript', title }: CodeBlockPro
         </button>
       </div>
       <div className={styles.codeContent}>
-        <pre dangerouslySetInnerHTML={{ __html: highlightCode(code, language) }} />
+        <SyntaxHighlighter
+          language={language}
+          style={customStyle}
+          showLineNumbers={false}
+          wrapLines={true}
+          customStyle={{
+            background: 'transparent',
+            padding: '0',
+            margin: '0',
+          }}
+        >
+          {code}
+        </SyntaxHighlighter>
       </div>
     </div>
   )

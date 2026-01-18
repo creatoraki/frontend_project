@@ -1,0 +1,432 @@
+/* Grid 布局 Demo - 展示 Grid 的强大能力 */
+
+.gridDemo {
+  width: 100%;
+  height: 100%;
+  min-height: 800px;
+  padding: 20px;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+/* 5×5 网格容器 */
+.gridContainer {
+  display: grid;
+  /* 使用 repeat() 和 fr 单位创建 5 列等宽网格 */
+  grid-template-columns: repeat(5, 1fr);
+  /* 使用 fr 单位创建 5 行等高网格，确保对齐 */
+  grid-template-rows: repeat(5, 1fr);
+  /* 使用 gap 设置网格间距 */
+  gap: 16px;
+  width: 100%;
+  min-height: 800px; /* 设置最小高度，确保有足够空间 */
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* 轨道可视化 - 显示网格线 */
+.gridContainer.showTracks {
+  position: relative;
+}
+
+/* 轨道线容器 - 使用相同的 Grid 布局 */
+.trackLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+
+  /* 使用相同的 Grid 布局，这样轨道线会自动对齐 */
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr); /* 改为 1fr，与 gridContainer 保持一致 */
+  gap: 16px;
+}
+
+/* 垂直轨道线 - 放置在列线位置 */
+.verticalTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(79, 195, 247, 0.8);
+  pointer-events: none;
+
+  /* 使用 margin-left 将线移到列的左边缘 */
+  margin-left: -1px;
+
+  /* 让线跨越所有行 */
+  grid-row: 1 / -1;
+}
+
+/* 水平轨道线 - 放置在行线位置 */
+.horizontalTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(79, 195, 247, 0.8);
+  pointer-events: none;
+
+  /* 使用 margin-top 将线移到行的上边缘 */
+  margin-top: -1px;
+
+  /* 让线跨越所有列 */
+  grid-column: 1 / -1;
+}
+
+/* 外边框 */
+.gridContainer.showTracks {
+  outline: 2px solid rgba(79, 195, 247, 0.8);
+  outline-offset: -1px;
+}
+
+/* 确保 panel 在网格线之上 */
+.panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* 网格线标签 */
+.gridContainer.showTracks::before {
+  content: 'Grid Lines Visible';
+  position: absolute;
+  top: -30px;
+  right: 0;
+  font-size: 12px;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 4px 12px;
+  background: var(--accent-cyan-dim);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+/* Panel 基础样式 */
+.panel {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-cyber);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.panel:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.panel:hover::before {
+  opacity: 1;
+}
+
+/* Panel 标题 */
+.panelTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panelTitle::before {
+  content: '';
+  width: 3px;
+  height: 16px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+}
+
+/* Panel 内容 */
+.panelContent {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Grid 位置标签 */
+.gridLabel {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ============================================ */
+/* 异形 Panel 布局 - 展示 Grid 的灵活性 */
+/* ============================================ */
+
+/* Panel 1: 大标题区域 - 跨 3 列 2 行 */
+.panel1 {
+  grid-column: 1 / 4;  /* 从第 1 列到第 4 列 */
+  grid-row: 1 / 3;     /* 从第 1 行到第 3 行 */
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+}
+
+.panel1 .panelTitle {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.panel1 .panelContent {
+  font-size: 14px;
+}
+
+/* Panel 2: 侧边栏 - 跨 2 列 3 行 */
+.panel2 {
+  grid-column: 4 / 6;  /* 从第 4 列到第 6 列 */
+  grid-row: 1 / 4;     /* 从第 1 行到第 4 行 */
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(239, 83, 80, 0.1) 100%);
+}
+
+/* Panel 3: 小卡片 - 跨 2 列 1 行 */
+.panel3 {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(79, 195, 247, 0.1) 100%);
+}
+
+/* Panel 4: 中等卡片 - 跨 1 列 2 行 */
+.panel4 {
+  grid-column: 3;
+  grid-row: 3 / 5;
+  background: linear-gradient(135deg, rgba(255, 167, 38, 0.1) 0%, rgba(255, 235, 59, 0.1) 100%);
+}
+
+/* Panel 5: 小方块 */
+.panel5 {
+  grid-column: 1;
+  grid-row: 4;
+  background: linear-gradient(135deg, rgba(239, 83, 80, 0.1) 0%, rgba(244, 143, 177, 0.1) 100%);
+}
+
+/* Panel 6: 小方块 */
+.panel6 {
+  grid-column: 2;
+  grid-row: 4;
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(100, 181, 246, 0.1) 100%);
+}
+
+/* Panel 7: 底部横条 - 跨 3 列 1 行 */
+.panel7 {
+  grid-column: 1 / 4;
+  grid-row: 5;
+  background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+}
+
+/* Panel 8: 右下角大块 - 跨 2 列 2 行 */
+.panel8 {
+  grid-column: 4 / 6;
+  grid-row: 4 / 6;
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%);
+}
+
+/* 统计数值样式 */
+.statValue {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: var(--gradient-cyber);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 8px 0;
+}
+
+/* 进度条 */
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--gradient-cyber);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* 标签列表 */
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  padding: 4px 10px;
+  background: var(--accent-cyan-dim);
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+/* 图标 */
+.icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* 列表 */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.listItem::before {
+  content: '▸';
+  color: var(--accent-cyan);
+  font-size: 10px;
+}
+
+/* 迷你图表 */
+.miniChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  margin-top: 12px;
+}
+
+.miniBar {
+  flex: 1;
+  background: var(--gradient-cyber);
+  border-radius: 2px 2px 0 0;
+  transition: all 0.3s ease;
+}
+
+.miniBar:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+  .gridContainer {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr); /* 改为 1fr 确保对齐 */
+    min-height: 720px; /* 调整最小高度 */
+  }
+
+  .panel1 {
+    grid-column: 1 / 4;
+    grid-row: 1 / 2;
+  }
+
+  .panel2 {
+    grid-column: 4 / 5;
+    grid-row: 1 / 3;
+  }
+
+  .panel3 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .panel4 {
+    grid-column: 3 / 4;
+    grid-row: 2 / 4;
+  }
+
+  .panel5 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .panel6 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .panel7 {
+    grid-column: 1 / 4;
+    grid-row: 4;
+  }
+
+  .panel8 {
+    grid-column: 4 / 5;
+    grid-row: 3 / 5;
+  }
+}
+
+@media (max-width: 768px) {
+  .gridDemo {
+    padding: 12px;
+  }
+
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .panel1,
+  .panel2,
+  .panel3,
+  .panel4,
+  .panel5,
+  .panel6,
+  .panel7,
+  .panel8 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}

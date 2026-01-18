@@ -1,0 +1,123 @@
+/* 宽度使用 vw，高度使用 vh - 相对于视口大小 */
+/* 设计稿基准：2560px × 1440px */
+.vwvhDashboard {
+  padding: 2.78vh 1.56vw;
+  /* 40px: 上下 vh (40/1440*100)，左右 vw (40/2560*100) */
+  min-height: 80vh;
+}
+
+.header {
+  margin-bottom: 2.78vh;
+  /* 40px / 1440 * 100 */
+}
+
+.title {
+  font-size: 1.88vw;  /* 48px (48/2560*100) */
+  margin-bottom: 0.69vh;
+  /* 10px / 1440 * 100 */
+}
+
+.subtitle {
+  font-size: 0.75vw;  /* 19.2px */
+  color: #666;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.39vh 1.17vw;
+  /* 垂直 20px vh (20/1440*100)，水平 30px vw (30/2560*100) */
+  margin-bottom: 2.78vh;
+  /* 40px / 1440 * 100 */
+}
+
+.statCard {
+  height: 9vh;
+  /* 固定高度，随 vh 响应 */
+  overflow: hidden;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.17vw 2.08vh;
+  /* 水平 30px vw (30/2560*100)，垂直 30px vh (30/1440*100) */
+  grid-auto-rows: 26vh;
+  /* 设置行高为固定的 vh 值 */
+}
+
+.chartCard,
+.progressCard,
+.tableCard,
+.imageCard {
+  height: 100%;
+  /* 填充 grid 单元格 */
+  overflow: hidden;
+}
+
+.chartCard {
+  overflow: hidden;
+}
+
+.chartCard :global(.ant-card-body) {
+  height: 100%;
+  overflow: hidden;
+}
+
+.progressCard :global(.ant-card-body),
+.tableCard :global(.ant-card-body),
+.imageCard :global(.ant-card-body) {
+  height: 100%;
+  overflow: auto;
+}
+
+.progressList {
+  height: 100%;
+}
+
+.progressItem {
+  margin-bottom: 2.08vh;
+  /* 30px / 1440 * 100 - 用 margin 代替 gap */
+}
+
+.progressItem:last-child {
+  margin-bottom: 0;
+}
+
+.progressLabel {
+  font-size: 0.75vw;  /* 19.2px (19.2/2560*100) */
+  color: #666;
+  margin-bottom: 0.69vh;
+  /* 10px / 1440 * 100 */
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.39vh 0.78vw;
+  /* 垂直 20px vh (20/1440*100)，水平 20px vw (20/2560*100) */
+}
+
+.svgWrapper {
+  border-radius: 0.31vw;
+  /* 8px - 圆角用 vw (8/2560*100) */
+  overflow: hidden;
+  box-shadow: 0 0.14vh 0.56vh rgba(0, 0, 0, 0.1);
+  /* 0 2px 8px - 垂直偏移和模糊用 vh (2/1440*100, 8/1440*100) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.svgWrapper:hover {
+  transform: translateY(-0.28vh);
+  /* -4px / 1440 * 100 - 垂直移动用 vh */
+  box-shadow: 0 0.28vh 0.83vh rgba(0, 0, 0, 0.15);
+  /* 0 4px 12px (4/1440*100, 12/1440*100) */
+}
+
+.svgWrapper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 移除响应式调整 - vw/vh 方案应该保持固定布局 */

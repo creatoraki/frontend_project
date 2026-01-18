@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Tabs, CodeBlock, ProsConsTable, PrincipleCard } from '../../components/Teaching'
-import { DataTable } from '../../components/Dashboard'
+import { ComplexDashboard, ContainerQueryDemo } from '../../components/Dashboard'
 import styles from './ContainerQuerySolution.module.css'
 
 const basicCode = `/* Container Queries 基础用法 */
@@ -124,6 +124,84 @@ const vsMediaQueryCode = `/* Media Query vs Container Query 对比 */
 /* 优势：组件根据自身容器大小响应，
    真正实现组件级别的响应式 */`
 
+const scenariosCode = `/* Container Queries 实际应用场景 */
+
+/* 1. 响应式卡片组件 */
+.card {
+  container-type: inline-size;
+  container-name: card;
+}
+
+/* 小容器：垂直布局 */
+@container card (max-width: 300px) {
+  .card-content {
+    flex-direction: column;
+  }
+  .card-image {
+    width: 100%;
+  }
+}
+
+/* 大容器：水平布局 */
+@container card (min-width: 301px) {
+  .card-content {
+    flex-direction: row;
+  }
+  .card-image {
+    width: 40%;
+  }
+}
+
+/* 2. 侧边栏组件 */
+.sidebar {
+  container-type: inline-size;
+}
+
+/* 窄侧边栏：只显示图标 */
+@container (max-width: 200px) {
+  .nav-text {
+    display: none;
+  }
+  .nav-icon {
+    font-size: 24px;
+  }
+}
+
+/* 宽侧边栏：显示完整导航 */
+@container (min-width: 201px) {
+  .nav-text {
+    display: inline;
+  }
+}
+
+/* 3. 数据表格 */
+.table-container {
+  container-type: inline-size;
+}
+
+/* 窄容器：卡片式布局 */
+@container (max-width: 600px) {
+  .table {
+    display: block;
+  }
+  .table-row {
+    display: block;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+}
+
+/* 宽容器：表格布局 */
+@container (min-width: 601px) {
+  .table {
+    display: table;
+  }
+  .table-row {
+    display: table-row;
+  }
+}`
+
 const prosConsData = {
   pros: [
     '组件级响应式，真正可复用',
@@ -144,6 +222,7 @@ const prosConsData = {
 export default function ContainerQuerySolution() {
   const [activeTab, setActiveTab] = useState('demo')
   const [containerWidth, setContainerWidth] = useState(100)
+  const [showBreakpoints, setShowBreakpoints] = useState(false)
 
   return (
     <div className={styles.page}>
@@ -155,6 +234,8 @@ export default function ContainerQuerySolution() {
       <Tabs
         items={[
           { key: 'demo', label: '效果演示' },
+          { key: 'code', label: '代码示例' },
+          { key: 'scenarios', label: '使用场景' },
           { key: 'principle', label: '原理讲解' },
           { key: 'analysis', label: '优劣分析' },
         ]}
@@ -165,96 +246,136 @@ export default function ContainerQuerySolution() {
       {activeTab === 'demo' && (
         <div className={styles.demoContainer}>
           <div className={styles.demoHeader}>
-            <span className={styles.demoTitle}>数据看板 Demo（Container Queries 实现）</span>
-            <div className={styles.sliderContainer}>
-              <span className={styles.sliderLabel}>容器宽度:</span>
-              <input
-                type="range"
-                min="30"
-                max="100"
-                value={containerWidth}
-                onChange={(e) => setContainerWidth(Number(e.target.value))}
-                className={styles.slider}
-              />
-              <span className={styles.sliderValue}>{containerWidth}%</span>
+            <span className={styles.demoTitle}>Container Queries Demo - 同一组件在不同容器中的表现</span>
+            <div className={styles.breakpointToggle}>
+              <label className={styles.toggleLabel}>
+                <input
+                  type="checkbox"
+                  checked={showBreakpoints}
+                  onChange={(e) => setShowBreakpoints(e.target.checked)}
+                  className={styles.toggleInput}
+                />
+                <span className={styles.toggleSlider}></span>
+                <span className={styles.toggleText}>显示断点</span>
+              </label>
             </div>
           </div>
-          <div className={styles.cqDashboard} style={{ width: `${containerWidth}%` }}>
-            <div className={styles.cqStats}>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>总用户数</div>
-                  <div className={styles.cqStatValue}>128,456</div>
-                  <div className={styles.cqStatTrend}>↑ 12.5%</div>
-                </div>
-              </div>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>活跃用户</div>
-                  <div className={styles.cqStatValue}>45,678</div>
-                  <div className={styles.cqStatTrend}>↑ 8.3%</div>
-                </div>
-              </div>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>转化率</div>
-                  <div className={styles.cqStatValue}>23.5%</div>
-                  <div className={styles.cqStatTrend}>↑ 2.1%</div>
-                </div>
-              </div>
-              <div className={styles.cqStatCard}>
-                <div className={styles.cqStatInner}>
-                  <div className={styles.cqStatTitle}>总收入</div>
-                  <div className={styles.cqStatValue}>¥1.2M</div>
-                  <div className={styles.cqStatTrend}>↑ 15.7%</div>
-                </div>
-              </div>
-            </div>
-            <div className={styles.cqCharts}>
-              <div className={styles.cqChart}>
-                <div className={styles.cqChartInner}>
-                  <div className={styles.cqChartTitle}>趋势图</div>
-                  <div className={styles.cqChartContent}>
-                    <div className={styles.cqChartMain}>图表区域</div>
-                    <div className={styles.cqChartLegend}>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#4fc3f7' }} />
-                        <span>访问量</span>
-                      </div>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#66bb6a' }} />
-                        <span>转化量</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.cqChart}>
-                <div className={styles.cqChartInner}>
-                  <div className={styles.cqChartTitle}>分布图</div>
-                  <div className={styles.cqChartContent}>
-                    <div className={styles.cqChartMain}>图表区域</div>
-                    <div className={styles.cqChartLegend}>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#ff7043' }} />
-                        <span>移动端</span>
-                      </div>
-                      <div className={styles.cqLegendItem}>
-                        <span className={styles.cqLegendDot} style={{ background: '#ab47bc' }} />
-                        <span>桌面端</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className={styles.cqTable}>
-              <DataTable title="详细数据" />
-            </div>
+          <div className={styles.cqWrapper}>
+            <ContainerQueryDemo showBreakpoints={showBreakpoints} />
           </div>
           <p style={{ marginTop: 16, color: '#999', fontSize: 13 }}>
-            提示：拖动滑块调整容器宽度，观察卡片和图表根据容器大小自动调整布局（趋势指标显示/隐藏、图例显示/隐藏）
+            提示：观察同一个响应式卡片组件在不同宽度容器中的自动适配。这就是 Container Queries 的强大之处！
           </p>
+        </div>
+      )}
+
+      {activeTab === 'code' && (
+        <div className={styles.principleSection}>
+          <PrincipleCard title="1. Container Queries 基础语法">
+            <CodeBlock code={basicCode} language="css" title="基础用法" />
+          </PrincipleCard>
+
+          <PrincipleCard title="2. 容器类型">
+            <p style={{ marginBottom: 16, color: '#666', lineHeight: 1.6 }}>
+              container-type 定义容器的查询类型，决定可以查询哪些维度。
+            </p>
+            <CodeBlock code={containerTypesCode} language="css" title="容器类型" />
+          </PrincipleCard>
+
+          <PrincipleCard title="3. 数据看板应用">
+            <p style={{ marginBottom: 16, color: '#666', lineHeight: 1.6 }}>
+              在数据看板中，Container Queries 可以让组件根据容器大小自动调整布局。
+            </p>
+            <CodeBlock code={dashboardCode} language="css" title="看板应用" />
+          </PrincipleCard>
+
+          <PrincipleCard title="4. 实际应用场景">
+            <p style={{ marginBottom: 16, color: '#666', lineHeight: 1.6 }}>
+              Container Queries 适用于各种需要组件级响应式的场景。
+            </p>
+            <CodeBlock code={scenariosCode} language="css" title="应用场景" />
+          </PrincipleCard>
+        </div>
+      )}
+
+      {activeTab === 'scenarios' && (
+        <div className={styles.principleSection}>
+          <PrincipleCard title="Container Queries 最佳使用场景">
+            <div className={styles.scenarioList}>
+              <div className={styles.scenario}>
+                <div className={styles.scenarioTitle}>✅ 最适合使用 Container Queries</div>
+                <ul className={styles.scenarioItems}>
+                  <li><strong>可复用组件</strong> - 组件库、设计系统中的通用组件</li>
+                  <li><strong>响应式卡片</strong> - 在不同位置（主内容区、侧边栏）自动适配</li>
+                  <li><strong>侧边栏导航</strong> - 根据侧边栏宽度显示/隐藏文字</li>
+                  <li><strong>数据表格</strong> - 窄容器显示卡片式，宽容器显示表格式</li>
+                  <li><strong>媒体对象</strong> - 图片+文字组合，自动调整布局方向</li>
+                  <li><strong>微前端</strong> - 子应用不知道自己会被放在哪里</li>
+                  <li><strong>组件级响应式</strong> - 任何需要根据容器而非视口响应的场景</li>
+                </ul>
+              </div>
+
+              <div className={styles.scenario}>
+                <div className={styles.scenarioTitle}>⚠️ 需要注意的场景</div>
+                <ul className={styles.scenarioItems}>
+                  <li><strong>浏览器兼容性</strong> - 需要支持旧浏览器时需要 polyfill</li>
+                  <li><strong>性能考虑</strong> - 大量容器查询可能影响性能</li>
+                  <li><strong>调试难度</strong> - 调试工具支持还在完善中</li>
+                  <li><strong>学习成本</strong> - 团队需要理解容器查询的概念</li>
+                </ul>
+              </div>
+
+              <div className={styles.scenario}>
+                <div className={styles.scenarioTitle}>🔄 Container Query vs Media Query</div>
+                <table className={styles.comparisonTable}>
+                  <thead>
+                    <tr>
+                      <th>特性</th>
+                      <th>Container Query</th>
+                      <th>Media Query</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>查询基准</td>
+                      <td>容器尺寸</td>
+                      <td>视口尺寸</td>
+                    </tr>
+                    <tr>
+                      <td>组件复用</td>
+                      <td>✅ 真正独立</td>
+                      <td>❌ 依赖外部上下文</td>
+                    </tr>
+                    <tr>
+                      <td>适用场景</td>
+                      <td>组件级响应式</td>
+                      <td>页面级布局</td>
+                    </tr>
+                    <tr>
+                      <td>灵活性</td>
+                      <td>✅ 非常灵活</td>
+                      <td>⚠️ 受限于视口</td>
+                    </tr>
+                    <tr>
+                      <td>浏览器支持</td>
+                      <td>⚠️ 现代浏览器</td>
+                      <td>✅ 完善</td>
+                    </tr>
+                    <tr>
+                      <td>性能</td>
+                      <td>⚠️ 略高开销</td>
+                      <td>✅ 性能好</td>
+                    </tr>
+                    <tr>
+                      <td>最佳实践</td>
+                      <td>组件内部响应式</td>
+                      <td>页面整体布局</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </PrincipleCard>
         </div>
       )}
 

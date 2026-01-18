@@ -1,0 +1,142 @@
+/* 悬浮按钮 */
+.floatingButton {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(79, 195, 247, 0.4);
+  transition: all 0.3s var(--ease-bounce);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.floatingButton:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 30px rgba(79, 195, 247, 0.6);
+}
+
+.floatingButton:active {
+  transform: scale(0.95);
+}
+
+/* 隐藏状态 - 按钮变为红色 */
+.floatingButton.hidden {
+  background: linear-gradient(135deg, #ef5350, #f44336);
+  box-shadow: 0 4px 20px rgba(239, 83, 80, 0.4);
+}
+
+.floatingButton.hidden:hover {
+  box-shadow: 0 6px 30px rgba(239, 83, 80, 0.6);
+}
+
+/* 图标包装器 */
+.iconWrapper {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 图标 */
+.icon {
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.floatingButton:hover .icon {
+  transform: scale(1.1);
+}
+
+/* 工具提示 */
+.tooltip {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s var(--ease-bounce);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.floatingButton:hover .tooltip {
+  opacity: 1;
+  right: 75px;
+}
+
+/* 脉冲动画 */
+.floatingButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .floatingButton {
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tooltip {
+    display: none;
+  }
+}

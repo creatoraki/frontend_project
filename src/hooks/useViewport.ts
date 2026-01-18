@@ -6,13 +6,9 @@ interface ViewportInfo {
   deviceType: string
 }
 
+// 移除设备类型判断 - 不再根据宽度自适应分类
 function getDeviceType(width: number): string {
-  if (width < 576) return '手机'
-  if (width < 768) return '手机横屏'
-  if (width < 992) return '平板'
-  if (width < 1200) return '小桌面'
-  if (width < 1400) return '桌面'
-  return '大屏'
+  return '桌面'
 }
 
 export function useViewport(): ViewportInfo {

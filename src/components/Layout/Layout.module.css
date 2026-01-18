@@ -16,6 +16,15 @@
   position: relative;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  transition: all 0.4s var(--ease-bounce);
+}
+
+/* 隐藏状态 */
+.sidebarHidden {
+  width: 0;
+  border-right: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Decorative gradient top bar */
@@ -223,6 +232,17 @@
   flex-shrink: 0;
   position: relative;
   box-shadow: var(--shadow-sm);
+  transition: all 0.4s var(--ease-bounce);
+  overflow: hidden;
+}
+
+/* 隐藏状态 */
+.headerHidden {
+  height: 0;
+  padding: 0 32px;
+  border-bottom: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .headerLeft {
@@ -332,11 +352,10 @@
   animation: pulse 2s ease-in-out infinite;
 }
 
-/* Content area */
+/* Content area - 移除所有影响 demo 的样式 */
 .content {
   flex: 1;
   overflow: auto;
-  padding: 32px;
   animation: fadeIn 0.4s var(--ease-smooth);
 }
 
@@ -345,28 +364,4 @@
   animation: fadeInUp 0.5s var(--ease-bounce);
 }
 
-/* Responsive adjustments */
-@media (max-width: 1200px) {
-  .sidebar {
-    width: 260px;
-  }
-}
-
-@media (max-width: 768px) {
-  .sidebar {
-    width: 240px;
-  }
-
-  .content {
-    padding: 20px;
-  }
-
-  .header {
-    padding: 0 20px;
-  }
-
-  .navItem {
-    margin: 4px 8px;
-    padding: 10px 16px;
-  }
-}
+/* 移除所有响应式调整 - Layout 保持固定布局 */

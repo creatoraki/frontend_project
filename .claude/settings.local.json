@@ -11,7 +11,11 @@
       "Skill(frontend-design)",
       "WebFetch(domain:www.jiejoe.com)",
       "Bash(claude mcp list:*)",
-      "Bash(claude mcp add:*)"
+      "Bash(claude mcp add:*)",
+      "Bash(pnpm add:*)",
+      "Bash(npm run dev:*)",
+      "Bash(git checkout:*)",
+      "Bash(find:*)"
     ]
   }
 }

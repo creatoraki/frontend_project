@@ -2,11 +2,14 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import Sidebar from './Sidebar'
 import Header from './Header'
+import FloatingToggle from '../FloatingToggle'
+import { useLayout } from '../../contexts/LayoutContext'
 import styles from './Layout.module.css'
 
 export default function Layout() {
   const location = useLocation()
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const { isUIHidden } = useLayout()
 
   useEffect(() => {
     setIsTransitioning(true)
@@ -16,13 +19,18 @@ export default function Layout() {
 
   return (
     <div className={styles.layout}>
-      <Sidebar />
+      <div className={`${styles.sidebar} ${isUIHidden ? styles.sidebarHidden : ''}`}>
+        <Sidebar />
+      </div>
       <div className={styles.main}>
-        <Header />
+        <div className={`${styles.header} ${isUIHidden ? styles.headerHidden : ''}`}>
+          <Header />
+        </div>
         <div className={`${styles.content} ${isTransitioning ? '' : styles.pageEnter}`}>
           <Outlet />
         </div>
       </div>
+      <FloatingToggle />
     </div>
   )
 }

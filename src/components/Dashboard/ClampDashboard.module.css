@@ -1,0 +1,86 @@
+/* 所有尺寸使用 clamp() 函数 - 平滑缩放 */
+.clampDashboard {
+  padding: clamp(1rem, 2vw, 2rem);
+  min-height: clamp(600px, 80vh, 1000px);
+}
+
+.header {
+  margin-bottom: clamp(1rem, 2vh, 2.5rem);
+}
+
+.title {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-bottom: clamp(0.25rem, 0.5vh, 0.75rem);
+}
+
+.subtitle {
+  font-size: clamp(0.75rem, 1vw, 1rem);
+  color: #666;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  margin-bottom: clamp(1rem, 2vh, 2rem);
+}
+
+.statCard {
+  padding: clamp(1rem, 1.5vw, 1.75rem);
+  min-height: clamp(100px, 12vh, 150px);
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.progressCard,
+.tableCard,
+.imageCard {
+  min-height: clamp(250px, 30vh, 400px);
+}
+
+.progressList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5vh, 1.5rem);
+}
+
+.progressItem {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 0.5vh, 0.625rem);
+}
+
+.progressLabel {
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  color: #666;
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.svgWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.svgWrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.svgWrapper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 移除响应式调整 - clamp 方案应该保持固定布局 */

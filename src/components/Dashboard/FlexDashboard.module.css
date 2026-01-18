@@ -1,0 +1,118 @@
+/* Flexbox 布局容器 - 使用 flex 实现响应式 */
+.flexDashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-height: 800px;
+}
+
+/* 统计卡片行 - flex 自动换行 */
+.statsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.statCard {
+  flex: 1 1 200px; /* flex-grow flex-shrink flex-basis */
+  min-width: 200px;
+  max-width: 350px;
+}
+
+/* 内容区域 - flex 布局 */
+.contentRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex: 1;
+}
+
+.progressCard {
+  flex: 1 1 300px;
+  min-width: 300px;
+}
+
+.tableCard {
+  flex: 2 1 400px;
+  min-width: 400px;
+}
+
+.progressList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progressItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progressLabel {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 图片展示区域 */
+.imageRow {
+  display: flex;
+}
+
+.imageCard {
+  flex: 1;
+}
+
+.imageGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.imageGrid > * {
+  flex: 1 1 calc(50% - 6px);
+  min-width: 200px;
+}
+
+.svgWrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.svgWrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.svgWrapper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+  .statCard {
+    flex: 1 1 calc(50% - 10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .statCard {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .progressCard,
+  .tableCard {
+    flex: 1 1 100%;
+  }
+
+  .imageGrid > * {
+    flex: 1 1 100%;
+  }
+}

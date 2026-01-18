@@ -1,0 +1,352 @@
+/* Flexbox 布局 Demo - 展示 Flexbox 的强大能力 */
+
+.flexDemo {
+  width: 100%;
+  height: 100%;
+  min-height: 800px;
+  padding: 20px;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+/* Flexbox 容器 - 使用 flex-wrap 实现类似网格的布局 */
+.flexContainer {
+  display: flex;
+  flex-wrap: wrap; /* 自动换行 */
+  gap: 16px;
+  width: 100%;
+  min-height: 800px;
+  position: relative;
+  align-items: stretch; /* 让所有 item 高度一致 */
+  align-content: flex-start; /* 行从顶部开始排列 */
+}
+
+/* 边界可视化 */
+.flexContainer.showBoundaries {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 0;
+}
+
+.flexContainer.showBoundaries::before {
+  content: 'Flex Container Boundaries';
+  position: absolute;
+  top: -30px;
+  right: 0;
+  font-size: 12px;
+  color: var(--accent-purple);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  padding: 4px 12px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid var(--accent-purple);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+/* 为每个 flex item 添加边界 */
+.flexContainer.showBoundaries .flexItem {
+  outline: 1px dashed rgba(168, 85, 247, 0.5);
+  outline-offset: -1px;
+}
+
+/* Flex Item 基础样式 */
+.flexItem {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* 防止内容撑开 */
+}
+
+.flexItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.flexItem:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.flexItem:hover::before {
+  opacity: 1;
+}
+
+/* Item 标题 */
+.itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.itemTitle::before {
+  content: '';
+  width: 3px;
+  height: 16px;
+  background: var(--accent-purple);
+  border-radius: 2px;
+}
+
+/* Item 内容 */
+.itemContent {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Flex 属性标签 */
+.flexLabel {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ============================================ */
+/* 不同 Flex Item 的布局 - 展示 Flexbox 的灵活性 */
+/* ============================================ */
+
+/* Item 1: 大标题区域 - flex-grow: 3 */
+.item1 {
+  flex: 3 1 40%; /* flex-grow: 3, flex-shrink: 1, flex-basis: 40% */
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(244, 143, 177, 0.1) 100%);
+}
+
+.item1 .itemTitle {
+  font-size: 20px;
+}
+
+/* Item 2: 中等卡片 - flex-grow: 2 */
+.item2 {
+  flex: 2 1 25%;
+  background: linear-gradient(135deg, rgba(244, 143, 177, 0.1) 0%, rgba(239, 83, 80, 0.1) 100%);
+}
+
+/* Item 3-4: 小卡片 - flex-grow: 1 */
+.item3,
+.item4 {
+  flex: 1 1 15%;
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(100, 181, 246, 0.1) 100%);
+}
+
+/* Item 5: 固定宽度侧边栏 - 不伸缩 */
+.item5 {
+  flex: 0 0 180px; /* 不伸缩，固定 180px */
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%);
+}
+
+/* Item 6: 中等卡片 - flex-grow: 2 */
+.item6 {
+  flex: 2 1 30%;
+  background: linear-gradient(135deg, rgba(255, 167, 38, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%);
+}
+
+/* Item 7-8: 小卡片 - flex-grow: 1 */
+.item7,
+.item8 {
+  flex: 1 1 20%;
+  background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(171, 71, 188, 0.1) 100%);
+}
+
+/* Item 9: 横条 - 占满整行 */
+.item9 {
+  flex: 1 1 100%; /* flex-basis: 100% 占满整行 */
+  background: linear-gradient(135deg, rgba(63, 81, 181, 0.1) 0%, rgba(92, 107, 192, 0.1) 100%);
+}
+
+/* Item 10: 中等卡片 - flex-grow: 2 */
+.item10 {
+  flex: 2 1 35%;
+  background: linear-gradient(135deg, rgba(0, 150, 136, 0.1) 0%, rgba(77, 182, 172, 0.1) 100%);
+}
+
+/* Item 11-13: 小卡片 - flex-grow: 1 */
+.item11,
+.item12,
+.item13 {
+  flex: 1 1 20%;
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(240, 98, 146, 0.1) 100%);
+}
+
+/* 统计数值样式 */
+.statValue {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 8px 0;
+}
+
+/* 进度条 */
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* 标签列表 */
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  padding: 4px 10px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--accent-purple);
+  font-weight: 500;
+}
+
+/* 图标 */
+.icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* 列表 */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.listItem::before {
+  content: '▸';
+  color: var(--accent-purple);
+  font-size: 10px;
+}
+
+/* 迷你图表 */
+.miniChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  margin-top: 12px;
+}
+
+.miniBar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  border-radius: 2px 2px 0 0;
+  transition: all 0.3s ease;
+}
+
+.miniBar:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+  .item1 {
+    flex: 1 1 100%;
+  }
+
+  .item2,
+  .item6,
+  .item10 {
+    flex: 1 1 45%;
+  }
+
+  .item3,
+  .item4,
+  .item7,
+  .item8,
+  .item11,
+  .item12,
+  .item13 {
+    flex: 1 1 30%;
+  }
+
+  .item5 {
+    flex: 0 0 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .flexDemo {
+    padding: 12px;
+  }
+
+  .flexContainer {
+    gap: 12px;
+  }
+
+  .item1,
+  .item2,
+  .item3,
+  .item4,
+  .item5,
+  .item6,
+  .item7,
+  .item8,
+  .item9,
+  .item10,
+  .item11,
+  .item12,
+  .item13 {
+    flex: 1 1 100%; /* 移动端全部单列 */
+  }
+
+  .flexItem {
+    padding: 16px;
+  }
+}

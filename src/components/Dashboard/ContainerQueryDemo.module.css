@@ -1,0 +1,437 @@
+/* Container Query Demo - 展示 Container Queries 的强大能力 */
+
+.cqDemo {
+  width: 100%;
+  min-height: 800px;
+  padding: 20px;
+  background: var(--bg-primary);
+}
+
+/* 主容器 */
+.cqContainer {
+  width: 100%;
+  position: relative;
+}
+
+/* 显示断点标签 */
+.cqContainer.showBreakpoints .responsiveCard {
+  padding-bottom: 50px;
+}
+
+.breakpointLabel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--accent-cyan);
+  background: rgba(79, 195, 247, 0.1);
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 容器包装器 - 不同宽度的容器 */
+.container {
+  margin-bottom: 24px;
+  position: relative;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 16px;
+  border: 2px solid var(--border-subtle);
+}
+
+.containerLabel {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  background: var(--accent-cyan);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* 不同宽度的容器 */
+.container1 {
+  width: 100%;
+}
+
+.container2 {
+  width: 60%;
+}
+
+.container3 {
+  width: 35%;
+}
+
+.container4 {
+  width: 20%;
+}
+
+.containerExplanation,
+.containerComparison {
+  width: 100%;
+}
+
+/* ============================================ */
+/* 响应式卡片 - 使用 Container Queries */
+/* ============================================ */
+
+.responsiveCard {
+  /* 定义为容器查询容器 */
+  container-type: inline-size;
+  container-name: responsive-card;
+
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+}
+
+.responsiveCard:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-hover);
+}
+
+/* 卡片头部 */
+.cardHeader {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.cardIcon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.cardHeaderText {
+  /* 默认隐藏 */
+  display: none;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cardSubtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 卡片内容 */
+.cardContent {
+  padding: 12px;
+}
+
+/* 统计数据 */
+.cardStats {
+  /* 默认：垂直堆叠 */
+}
+
+.statItem {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.statItem:last-child {
+  border-bottom: none;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent-cyan);
+}
+
+.statLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.cardDescription {
+  /* 默认隐藏 */
+  display: none;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================================ */
+/* Container Queries - 根据容器宽度调整布局 */
+/* ============================================ */
+
+/* 容器宽度 >= 200px: 显示标题文本 */
+@container responsive-card (min-width: 200px) {
+  .cardHeader {
+    padding: 14px;
+  }
+
+  .cardHeaderText {
+    display: block;
+  }
+
+  .cardIcon {
+    display: inline-block;
+    margin-right: 8px;
+    margin-bottom: 0;
+    vertical-align: middle;
+  }
+
+  .cardHeaderText {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+/* 容器宽度 >= 400px: 水平排列统计数据 */
+@container responsive-card (min-width: 400px) {
+  .cardHeader {
+    padding: 16px;
+  }
+
+  .cardContent {
+    padding: 16px;
+  }
+
+  .cardStats {
+    display: flex;
+    gap: 16px;
+    justify-content: space-around;
+  }
+
+  .statItem {
+    flex: 1;
+    padding: 12px;
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+
+  .statItem:last-child {
+    border-right: none;
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+
+  .statLabel {
+    font-size: 12px;
+  }
+}
+
+/* 容器宽度 >= 600px: 显示完整信息 */
+@container responsive-card (min-width: 600px) {
+  .cardHeader {
+    padding: 20px;
+  }
+
+  .cardContent {
+    padding: 20px;
+  }
+
+  .cardIcon {
+    font-size: 32px;
+  }
+
+  .cardTitle {
+    font-size: 16px;
+  }
+
+  .cardSubtitle {
+    font-size: 12px;
+  }
+
+  .statValue {
+    font-size: 28px;
+  }
+
+  .statLabel {
+    font-size: 13px;
+  }
+
+  .cardDescription {
+    display: block;
+  }
+}
+
+/* ============================================ */
+/* 说明区域 */
+/* ============================================ */
+
+.explanation {
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+}
+
+.explanationTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.explanationContent {
+  /* 使用传统布局 */
+}
+
+.advantageList {
+  /* 使用传统布局 */
+}
+
+.advantageItem {
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-subtle);
+  /* 使用 clearfix */
+}
+
+.advantageItem::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.advantageIcon {
+  float: left;
+  font-size: 32px;
+  margin-right: 16px;
+  width: 40px;
+  text-align: center;
+}
+
+.advantageText {
+  overflow: hidden;
+}
+
+.advantageText strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.advantageText p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================================ */
+/* 对比区域 */
+/* ============================================ */
+
+.comparison {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(244, 143, 177, 0.1) 100%);
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+}
+
+.comparisonTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.comparisonGrid {
+  /* 使用传统布局 */
+}
+
+.comparisonGrid::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.comparisonItem {
+  float: left;
+  width: calc(50% - 8px);
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  box-sizing: border-box;
+}
+
+.comparisonItem:first-child {
+  margin-right: 16px;
+}
+
+.comparisonLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.comparisonDesc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.comparisonDesc strong {
+  color: var(--text-primary);
+}
+
+.comparisonCode {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-purple);
+  background: rgba(168, 85, 247, 0.1);
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .container2,
+  .container3,
+  .container4 {
+    width: 100%;
+  }
+
+  .comparisonItem {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 12px;
+  }
+
+  .comparisonItem:first-child {
+    margin-right: 0;
+  }
+
+  .advantageIcon {
+    float: none;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,526 @@
+/* Clamp Demo - 展示 clamp() 的强大能力 - 不使用 Grid/Flex */
+
+.clampDemo {
+  width: 100%;
+  height: 100%;
+  min-height: 800px;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--bg-primary);
+  position: relative;
+}
+
+/* Clamp 容器 - 使用传统布局，不使用 Grid/Flex */
+.clampContainer {
+  width: 100%;
+  min-height: 800px;
+  position: relative;
+  /* 使用 clearfix 清除浮动 */
+}
+
+.clampContainer::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* 值标签可视化 */
+.clampContainer.showValues .card {
+  position: relative;
+  padding-bottom: clamp(40px, 5vw, 60px);
+}
+
+.valueLabel {
+  position: absolute;
+  bottom: clamp(8px, 1vw, 12px);
+  left: clamp(8px, 1vw, 12px);
+  right: clamp(8px, 1vw, 12px);
+  font-size: clamp(9px, 1vw, 11px);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  background: rgba(168, 85, 247, 0.1);
+  padding: clamp(4px, 0.5vw, 6px) clamp(6px, 0.8vw, 10px);
+  border-radius: clamp(3px, 0.5vw, 6px);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Card 基础样式 - 所有尺寸使用 clamp */
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: clamp(8px, 1.2vw, 16px);
+  padding: clamp(12px, 2vw, 24px);
+  margin-bottom: clamp(12px, 1.5vw, 20px);
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+  /* 使用 float 布局 */
+  float: left;
+  box-sizing: border-box;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(2px, 0.3vw, 4px);
+  background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Card 标题 - 字体大小使用 clamp */
+.cardTitle {
+  font-size: clamp(13px, 1.5vw, 16px);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: clamp(8px, 1vw, 14px);
+  padding-left: clamp(10px, 1.2vw, 14px);
+  position: relative;
+}
+
+.cardTitle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(2px, 0.3vw, 3px);
+  height: clamp(12px, 1.5vw, 18px);
+  background: var(--accent-purple);
+  border-radius: clamp(1px, 0.2vw, 2px);
+}
+
+/* Card 内容 */
+.cardContent {
+  font-size: clamp(12px, 1.3vw, 14px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================================ */
+/* 不同 Card 的布局 - 使用 float 和 width */
+/* ============================================ */
+
+/* Card 1: 大标题区域 - 占据 2/3 宽度，2 倍高度 */
+.card1 {
+  width: calc(66.666% - clamp(8px, 1vw, 14px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(240px, 30vh, 400px);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(244, 143, 177, 0.1) 100%);
+}
+
+.card1 .cardTitle {
+  font-size: clamp(20px, 3vw, 32px);
+}
+
+/* Card 2: 右侧卡片 - 占据 1/3 宽度 */
+.card2 {
+  width: calc(33.333% - clamp(8px, 1vw, 14px));
+  min-height: clamp(110px, 14vh, 180px);
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(100, 181, 246, 0.1) 100%);
+}
+
+/* Card 3: 右侧卡片 - 占据 1/3 宽度 */
+.card3 {
+  width: calc(33.333% - clamp(8px, 1vw, 14px));
+  min-height: clamp(110px, 14vh, 180px);
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(100, 181, 246, 0.1) 100%);
+}
+
+/* Card 4: 小卡片 - 占据 1/4 宽度 */
+.card4 {
+  width: calc(25% - clamp(9px, 1.125vw, 15px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(120px, 15vh, 200px);
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%);
+}
+
+/* Card 5: 中等卡片 - 占据 1/2 宽度 */
+.card5 {
+  width: calc(50% - clamp(6px, 0.75vw, 10px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(120px, 15vh, 200px);
+  background: linear-gradient(135deg, rgba(244, 143, 177, 0.1) 0%, rgba(239, 83, 80, 0.1) 100%);
+}
+
+/* Card 6: 小卡片 - 占据 1/4 宽度 */
+.card6 {
+  width: calc(25% - clamp(9px, 1.125vw, 15px));
+  min-height: clamp(120px, 15vh, 200px);
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%);
+}
+
+/* Card 7: 小卡片 - 占据 1/3 宽度 */
+.card7 {
+  width: calc(33.333% - clamp(8px, 1vw, 14px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(120px, 15vh, 200px);
+  background: linear-gradient(135deg, rgba(255, 167, 38, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%);
+}
+
+/* Card 8: 中等卡片 - 占据 2/3 宽度 */
+.card8 {
+  width: calc(66.666% - clamp(8px, 1vw, 14px));
+  min-height: clamp(140px, 18vh, 240px);
+  background: linear-gradient(135deg, rgba(255, 167, 38, 0.1) 0%, rgba(255, 193, 7, 0.1) 100%);
+}
+
+/* Card 9: 横条 - 占据 100% 宽度 */
+.card9 {
+  width: 100%;
+  min-height: clamp(100px, 12vh, 160px);
+  background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(171, 71, 188, 0.1) 100%);
+  clear: both;
+}
+
+/* Card 10: 中等卡片 - 占据 40% 宽度 */
+.card10 {
+  width: calc(40% - clamp(7.2px, 0.9vw, 12px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(140px, 18vh, 240px);
+  background: linear-gradient(135deg, rgba(63, 81, 181, 0.1) 0%, rgba(92, 107, 192, 0.1) 100%);
+}
+
+/* Card 11-13: 小卡片 - 各占据 20% 宽度 */
+.card11 {
+  width: calc(20% - clamp(9.6px, 1.2vw, 16px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(140px, 18vh, 240px);
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(240, 98, 146, 0.1) 100%);
+}
+
+.card12 {
+  width: calc(20% - clamp(9.6px, 1.2vw, 16px));
+  margin-right: clamp(12px, 1.5vw, 20px);
+  min-height: clamp(140px, 18vh, 240px);
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(240, 98, 146, 0.1) 100%);
+}
+
+.card13 {
+  width: calc(20% - clamp(9.6px, 1.2vw, 16px));
+  min-height: clamp(140px, 18vh, 240px);
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.1) 0%, rgba(240, 98, 146, 0.1) 100%);
+}
+
+/* ============================================ */
+/* 内容元素样式 - 所有尺寸使用 clamp */
+/* ============================================ */
+
+/* 流式文本 */
+.fluidText {
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: clamp(1.5, 1.6, 1.8);
+  margin-bottom: clamp(10px, 1.5vw, 16px);
+}
+
+/* 标签列表 - 使用 inline-block */
+.tagList {
+  margin-top: clamp(10px, 1.5vw, 16px);
+}
+
+.tag {
+  display: inline-block;
+  margin-right: clamp(6px, 0.8vw, 10px);
+  margin-bottom: clamp(6px, 0.8vw, 10px);
+  padding: clamp(3px, 0.5vw, 5px) clamp(8px, 1vw, 12px);
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: clamp(3px, 0.5vw, 5px);
+  font-size: clamp(10px, 1.1vw, 12px);
+  color: var(--accent-purple);
+  font-weight: 500;
+}
+
+/* 图标 */
+.icon {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: clamp(8px, 1.2vw, 14px);
+  display: block;
+}
+
+/* 统计数值 */
+.statValue {
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: clamp(6px, 1vw, 10px) 0;
+}
+
+/* 描述文本 */
+.description {
+  font-size: clamp(11px, 1.2vw, 13px);
+  color: var(--text-muted);
+  margin-top: clamp(6px, 0.8vw, 10px);
+}
+
+/* 流式标题 */
+.fluidHeading {
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: clamp(4px, 0.6vw, 8px) 0;
+  line-height: 1.2;
+}
+
+.fluidSubheading {
+  font-size: clamp(18px, 3vw, 32px);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: clamp(4px, 0.6vw, 8px) 0;
+  line-height: 1.3;
+}
+
+.fluidSmall {
+  font-size: clamp(14px, 2vw, 24px);
+  font-weight: 500;
+  color: var(--text-muted);
+  margin: clamp(4px, 0.6vw, 8px) 0;
+  line-height: 1.4;
+}
+
+/* 圆角盒子 */
+.roundedBox {
+  background: rgba(168, 85, 247, 0.05);
+  border: 2px solid rgba(168, 85, 247, 0.2);
+  border-radius: clamp(8px, 2vw, 24px);
+  padding: clamp(12px, 2vw, 20px);
+  text-align: center;
+}
+
+/* Gap 演示 - 使用 inline-block */
+.gapDemo {
+  margin-top: clamp(8px, 1.2vw, 14px);
+  /* 使用负 margin 模拟 gap */
+  margin-left: calc(-1 * clamp(8px, 1.5vw, 20px));
+  margin-bottom: calc(-1 * clamp(8px, 1.5vw, 20px));
+}
+
+.gapDemo::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.gapItem {
+  float: left;
+  width: calc(25% - clamp(8px, 1.5vw, 20px));
+  height: clamp(40px, 8vw, 60px);
+  margin-left: clamp(8px, 1.5vw, 20px);
+  margin-bottom: clamp(8px, 1.5vw, 20px);
+  background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  border-radius: clamp(6px, 1vw, 10px);
+  text-align: center;
+  line-height: clamp(40px, 8vw, 60px);
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(14px, 2vw, 20px);
+  box-sizing: border-box;
+}
+
+/* 列表 */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: clamp(10px, 1.5vw, 16px);
+}
+
+.listItem {
+  padding: clamp(6px, 0.8vw, 10px) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: clamp(12px, 1.3vw, 14px);
+  color: var(--text-secondary);
+  padding-left: clamp(16px, 2vw, 20px);
+  position: relative;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.listItem::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent-purple);
+  font-size: clamp(8px, 1vw, 11px);
+}
+
+/* 场景网格 - 使用 inline-block */
+.scenarioGrid {
+  margin-top: clamp(10px, 1.5vw, 16px);
+  margin-left: calc(-1 * clamp(10px, 1.5vw, 16px));
+}
+
+.scenarioGrid::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.scenarioItem {
+  float: left;
+  width: calc(50% - clamp(10px, 1.5vw, 16px));
+  margin-left: clamp(10px, 1.5vw, 16px);
+  margin-bottom: clamp(10px, 1.5vw, 16px);
+  padding: clamp(10px, 1.5vw, 16px);
+  background: rgba(168, 85, 247, 0.05);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: clamp(6px, 0.8vw, 10px);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.scenarioItem strong {
+  display: block;
+  font-size: clamp(11px, 1.2vw, 13px);
+  color: var(--text-primary);
+  margin-bottom: clamp(4px, 0.6vw, 8px);
+}
+
+.scenarioItem code {
+  display: block;
+  font-size: clamp(9px, 1vw, 11px);
+  font-family: var(--font-mono);
+  color: var(--accent-purple);
+  background: rgba(168, 85, 247, 0.1);
+  padding: clamp(3px, 0.5vw, 5px) clamp(4px, 0.6vw, 6px);
+  border-radius: clamp(3px, 0.4vw, 4px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 迷你图表 - 使用 inline-block */
+.miniChart {
+  height: clamp(50px, 8vh, 80px);
+  margin-top: clamp(10px, 1.5vw, 16px);
+  position: relative;
+  padding-bottom: clamp(3px, 0.5vw, 6px);
+}
+
+.miniBar {
+  display: inline-block;
+  width: calc(25% - clamp(2.25px, 0.375vw, 4.5px));
+  margin-right: clamp(3px, 0.5vw, 6px);
+  background: linear-gradient(180deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+  border-radius: clamp(2px, 0.3vw, 3px) clamp(2px, 0.3vw, 3px) 0 0;
+  transition: all 0.3s ease;
+  vertical-align: bottom;
+  position: relative;
+}
+
+.miniBar:last-child {
+  margin-right: 0;
+}
+
+.miniBar:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+  .card1 {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .card2,
+  .card3 {
+    width: calc(50% - clamp(6px, 0.75vw, 10px));
+  }
+
+  .card2 {
+    margin-right: clamp(12px, 1.5vw, 20px);
+  }
+
+  .card3 {
+    margin-right: 0;
+  }
+
+  .card4,
+  .card5,
+  .card6 {
+    width: calc(33.333% - clamp(8px, 1vw, 14px));
+  }
+
+  .card4,
+  .card5 {
+    margin-right: clamp(12px, 1.5vw, 20px);
+  }
+
+  .card6 {
+    margin-right: 0;
+  }
+
+  .card7,
+  .card8 {
+    width: calc(50% - clamp(6px, 0.75vw, 10px));
+  }
+
+  .card7 {
+    margin-right: clamp(12px, 1.5vw, 20px);
+  }
+
+  .card8 {
+    margin-right: 0;
+  }
+
+  .card10,
+  .card11,
+  .card12,
+  .card13 {
+    width: calc(50% - clamp(6px, 0.75vw, 10px));
+  }
+
+  .card10,
+  .card12 {
+    margin-right: clamp(12px, 1.5vw, 20px);
+  }
+
+  .card11,
+  .card13 {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .clampDemo {
+    padding: clamp(8px, 1.5vw, 16px);
+  }
+
+  .card {
+    width: 100% !important;
+    margin-right: 0 !important;
+    float: none;
+    padding: clamp(10px, 2vw, 16px);
+  }
+
+  .gapItem {
+    width: calc(50% - clamp(8px, 1.5vw, 20px));
+  }
+
+  .scenarioItem {
+    width: calc(100% - clamp(10px, 1.5vw, 16px));
+  }
+}

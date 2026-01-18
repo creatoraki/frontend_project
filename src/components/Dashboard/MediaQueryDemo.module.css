@@ -1,0 +1,425 @@
+/* 媒体查询 Demo - 使用传统布局方式 + 媒体查询 */
+/* 不使用 Flexbox 和 Grid，展示媒体查询的真正价值 */
+
+.mediaQueryDemo {
+  padding: 20px;
+  background: var(--bg-primary);
+  /* 使用 clearfix 清除浮动 */
+}
+
+.mediaQueryDemo::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* 标题区域 */
+.header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 统计卡片区域 - 使用 float 布局 */
+.statsSection {
+  margin-bottom: 30px;
+}
+
+.statsSection::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.statCard {
+  /* 默认：桌面端 - 4列布局 */
+  float: left;
+  width: 25%;
+  padding: 0 10px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.statCardInner {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.statCardInner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-cyber);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.statCardInner:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.statCardInner:hover::before {
+  opacity: 1;
+}
+
+.statIcon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.statValue {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: var(--gradient-cyber);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 内容区域 - 使用 float 布局 */
+.contentSection {
+  margin-bottom: 30px;
+}
+
+.contentSection::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* 主内容区 */
+.mainContent {
+  /* 默认：桌面端 - 70% 宽度 */
+  float: left;
+  width: 70%;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+/* 侧边栏 */
+.sidebar {
+  /* 默认：桌面端 - 30% 宽度 */
+  float: right;
+  width: 30%;
+  box-sizing: border-box;
+}
+
+/* 文章卡片 */
+.articleCard {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.articleCard:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-hover);
+}
+
+.articleTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.articleMeta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.articleContent {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* 侧边栏小部件 */
+.widget {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.widgetTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.widgetList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.widgetListItem {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+
+.widgetListItem:last-child {
+  border-bottom: none;
+}
+
+.widgetListItem:hover {
+  color: var(--accent-cyan);
+}
+
+/* 图片网格区域 - 使用 inline-block 布局 */
+.gallerySection {
+  margin-bottom: 30px;
+  font-size: 0; /* 消除 inline-block 间隙 */
+}
+
+.galleryItem {
+  /* 默认：桌面端 - 3列布局 */
+  display: inline-block;
+  width: 33.333%;
+  padding: 10px;
+  box-sizing: border-box;
+  vertical-align: top;
+  font-size: 14px; /* 恢复字体大小 */
+}
+
+.galleryItemInner {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.galleryItemInner:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.galleryImage {
+  width: 100%;
+  height: 200px;
+  background: var(--bg-tertiary);
+  display: block;
+}
+
+.galleryCaption {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ============================================ */
+/* 媒体查询 - 响应式断点 */
+/* ============================================ */
+
+/* 大屏 (≥ 1400px) */
+@media (min-width: 1400px) {
+  .mediaQueryDemo {
+    padding: 24px;
+  }
+
+  .statCard {
+    padding: 0 12px;
+  }
+
+  .statCardInner {
+    padding: 28px;
+  }
+}
+
+/* 中屏 (992px - 1200px) */
+@media (max-width: 1200px) {
+  .mainContent {
+    width: 65%;
+  }
+
+  .sidebar {
+    width: 35%;
+  }
+}
+
+/* 平板 (768px - 992px) */
+@media (max-width: 992px) {
+  /* 统计卡片改为 2列 */
+  .statCard {
+    width: 50%;
+  }
+
+  /* 主内容和侧边栏改为上下布局 */
+  .mainContent {
+    float: none;
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 20px;
+  }
+
+  .sidebar {
+    float: none;
+    width: 100%;
+  }
+
+  /* 图片网格改为 2列 */
+  .galleryItem {
+    width: 50%;
+  }
+}
+
+/* 手机横屏 (576px - 768px) */
+@media (max-width: 768px) {
+  .mediaQueryDemo {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  /* 统计卡片改为 2列 */
+  .statCard {
+    width: 50%;
+    padding: 0 8px;
+  }
+
+  .statCardInner {
+    padding: 20px;
+  }
+
+  .statIcon {
+    font-size: 28px;
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+
+  /* 图片网格改为 2列 */
+  .galleryItem {
+    width: 50%;
+    padding: 8px;
+  }
+
+  .galleryImage {
+    height: 150px;
+  }
+}
+
+/* 手机竖屏 (< 576px) */
+@media (max-width: 576px) {
+  .mediaQueryDemo {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  /* 统计卡片改为 1列 */
+  .statCard {
+    width: 100%;
+    float: none;
+    padding: 0;
+  }
+
+  .statCardInner {
+    padding: 16px;
+  }
+
+  .statIcon {
+    font-size: 24px;
+  }
+
+  .statValue {
+    font-size: 20px;
+  }
+
+  /* 文章卡片 */
+  .articleCard {
+    padding: 16px;
+  }
+
+  .articleTitle {
+    font-size: 18px;
+  }
+
+  /* 侧边栏小部件 */
+  .widget {
+    padding: 16px;
+  }
+
+  /* 图片网格改为 1列 */
+  .galleryItem {
+    width: 100%;
+    display: block;
+    padding: 8px 0;
+  }
+
+  .galleryImage {
+    height: 200px;
+  }
+
+  /* 页脚 */
+  .footer {
+    font-size: 12px;
+    padding: 16px;
+  }
+}

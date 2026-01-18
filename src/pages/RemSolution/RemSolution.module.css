@@ -1,31 +1,30 @@
 .page {
-  max-width: 1400px;
-  margin: 0 auto;
+  padding: 2rem;
   animation: fadeIn 0.5s var(--ease-out-expo);
 }
 
 .header {
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
 
 .title {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .title::before {
   content: '⬡';
-  font-size: 28px;
+  font-size: 1.75rem;
   color: var(--accent-cyan);
 }
 
 .subtitle {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--text-secondary);
   line-height: 1.6;
 }
@@ -33,9 +32,9 @@
 /* Demo Container */
 .demoContainer {
   background: var(--gradient-card);
-  border-radius: 16px;
-  padding: 28px;
-  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  border: 0.0625rem solid var(--border-subtle);
   position: relative;
   overflow: hidden;
 }
@@ -46,7 +45,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 0.125rem;
   background: var(--gradient-cyber);
 }
 
@@ -54,51 +53,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 0.0625rem solid var(--border-subtle);
 }
 
 .demoTitle {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text-primary);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .demoTitle::before {
   content: '';
-  width: 3px;
-  height: 18px;
+  width: 0.1875rem;
+  height: 1.125rem;
   background: var(--accent-cyan);
-  border-radius: 2px;
-  box-shadow: 0 0 10px var(--accent-cyan);
+  border-radius: 0.125rem;
+  box-shadow: 0 0 0.625rem var(--accent-cyan);
 }
 
 .demoActions {
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .actionBtn {
-  padding: 10px 18px;
+  padding: 0.625rem 1.125rem;
   background: var(--bg-tertiary);
-  border-radius: 8px;
-  font-size: 13px;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
   font-family: var(--font-mono);
   color: var(--accent-cyan);
   transition: all 0.3s var(--ease-out-expo);
-  border: 1px solid var(--border-subtle);
+  border: 0.0625rem solid var(--border-subtle);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .actionBtn::before {
   content: '◈';
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 
 .actionBtn:hover {
@@ -109,16 +108,16 @@
 .actionBtn.active {
   background: var(--accent-cyan-dim);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 15px var(--accent-cyan-dim);
+  box-shadow: 0 0 0.9375rem var(--accent-cyan-dim);
 }
 
 /* rem Dashboard Demo */
 .remDashboard {
   padding: 0.24rem;
   background: var(--bg-primary);
-  border-radius: 12px;
-  min-height: 400px;
-  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  min-height: 25rem;
+  border: 0.0625rem solid var(--border-subtle);
   position: relative;
 }
 
@@ -128,11 +127,11 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
-  background-size: 20px 20px;
+    linear-gradient(rgba(0, 240, 255, 0.02) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 0.0625rem, transparent 0.0625rem);
+  background-size: 1.25rem 1.25rem;
   pointer-events: none;
-  border-radius: 12px;
+  border-radius: 0.75rem;
 }
 
 .remStats {
@@ -148,7 +147,7 @@
   background: var(--gradient-card);
   border-radius: 0.1rem;
   padding: 0.2rem;
-  border: 1px solid var(--border-subtle);
+  border: 0.0625rem solid var(--border-subtle);
   transition: all 0.3s var(--ease-out-expo);
   position: relative;
   overflow: hidden;
@@ -160,7 +159,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 0.125rem;
   background: var(--gradient-cyber);
   opacity: 0;
   transition: opacity 0.3s;
@@ -168,7 +167,7 @@
 
 .remStatCard:hover {
   border-color: var(--border-accent);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
   box-shadow: var(--shadow-hover);
 }
 
@@ -181,7 +180,7 @@
   color: var(--text-muted);
   margin-bottom: 0.08rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.0625rem;
 }
 
 .remStatValue {
@@ -217,7 +216,7 @@
   border-radius: 0.1rem;
   padding: 0.2rem;
   min-height: 2rem;
-  border: 1px solid var(--border-subtle);
+  border: 0.0625rem solid var(--border-subtle);
   transition: all 0.3s var(--ease-out-expo);
 }
 
@@ -229,70 +228,70 @@
   background: var(--gradient-card);
   border-radius: 0.1rem;
   padding: 0.2rem;
-  border: 1px solid var(--border-subtle);
+  border: 0.0625rem solid var(--border-subtle);
   position: relative;
   z-index: 1;
 }
 
 /* Demo tip */
 .demoTip {
-  margin-top: 20px;
-  padding: 16px 20px;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
   background: rgba(168, 85, 247, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  border-radius: 10px;
-  font-size: 13px;
+  border: 0.0625rem solid rgba(168, 85, 247, 0.3);
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .demoTip::before {
   content: '💡';
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* Principle Section */
 .principleSection {
-  margin-top: 28px;
+  margin-top: 1.75rem;
 }
 
 .stepList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin: 24px 0;
+  gap: 1rem;
+  margin: 1.5rem 0;
 }
 
 .step {
   display: flex;
-  gap: 20px;
-  padding: 20px;
+  gap: 1.25rem;
+  padding: 1.25rem;
   background: var(--bg-tertiary);
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  border: 0.0625rem solid var(--border-subtle);
   transition: all 0.3s var(--ease-out-expo);
 }
 
 .step:hover {
   border-color: var(--accent-cyan);
-  transform: translateX(4px);
+  transform: translateX(0.25rem);
 }
 
 .stepNumber {
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   background: var(--gradient-cyber);
   color: var(--bg-primary);
-  border-radius: 10px;
+  border-radius: 0.625rem;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   flex-shrink: 0;
-  box-shadow: 0 0 20px var(--accent-cyan-dim);
+  box-shadow: 0 0 1.25rem var(--accent-cyan-dim);
 }
 
 .stepContent {
@@ -302,12 +301,12 @@
 .stepTitle {
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 6px;
-  font-size: 15px;
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
 }
 
 .stepDesc {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.7;
 }
@@ -316,20 +315,20 @@
 .liveIndicator {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
   background: var(--accent-green-dim);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  border-radius: 20px;
-  font-size: 12px;
+  border: 0.0625rem solid rgba(34, 197, 94, 0.3);
+  border-radius: 1.25rem;
+  font-size: 0.75rem;
   color: var(--accent-green);
   font-weight: 500;
 }
 
 .liveIndicator::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 0.375rem;
+  height: 0.375rem;
   background: var(--accent-green);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
@@ -339,29 +338,29 @@
 .viewportDisplay {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 20px;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
   background: var(--bg-tertiary);
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  margin-bottom: 20px;
+  border-radius: 0.625rem;
+  border: 0.0625rem solid var(--border-subtle);
+  margin-bottom: 1.25rem;
 }
 
 .viewportItem {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .viewportLabel {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.0625rem;
 }
 
 .viewportValue {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-family: var(--font-mono);
   color: var(--accent-cyan);
   font-weight: 500;
@@ -369,11 +368,274 @@
 
 /* Animation keyframes */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(0.625rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
+}
+
+/* 原因列表 */
+.reasonList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.reasonItem {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--bg-tertiary);
+  border-radius: 0.75rem;
+  border: 0.0625rem solid var(--border-subtle);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.reasonItem:hover {
+  border-color: var(--accent-cyan);
+  transform: translateX(0.25rem);
+}
+
+.reasonIcon {
+  font-size: 3rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.reasonContent {
+  flex: 1;
+}
+
+.reasonTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.reasonDesc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* 场景网格 */
+.scenarioGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.scenarioCard {
+  padding: 1.75rem;
+  background: var(--gradient-card);
+  border-radius: 1rem;
+  border: 0.0625rem solid var(--border-subtle);
+  transition: all 0.3s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.scenarioCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.1875rem;
+  background: var(--gradient-cyber);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.scenarioCard:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-0.25rem);
+  box-shadow: var(--shadow-hover);
+}
+
+.scenarioCard:hover::before {
+  opacity: 1;
+}
+
+.scenarioIcon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.scenarioTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.scenarioDesc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.scenarioFeatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.featureTag {
+  padding: 0.375rem 0.75rem;
+  background: var(--accent-cyan-dim);
+  border: 0.0625rem solid rgba(79, 195, 247, 0.3);
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+.scenarioExample {
+  padding: 0.75rem 1rem;
+  background: var(--bg-tertiary);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.scenarioExample strong {
+  color: var(--text-primary);
+}
+
+/* 不适用场景列表 */
+.notSuitableList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.notSuitableItem {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: rgba(239, 83, 80, 0.05);
+  border-radius: 0.75rem;
+  border: 0.0625rem solid rgba(239, 83, 80, 0.2);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.notSuitableItem:hover {
+  border-color: rgba(239, 83, 80, 0.4);
+  transform: translateX(0.25rem);
+}
+
+.notSuitableIcon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.notSuitableContent {
+  flex: 1;
+}
+
+.notSuitableTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.notSuitableDesc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* 建议框 */
+.suggestionBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.suggestionItem {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--bg-tertiary);
+  border-radius: 0.75rem;
+  border: 0.0625rem solid var(--border-subtle);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.suggestionItem:hover {
+  border-color: var(--accent-cyan);
+}
+
+.suggestionLabel {
+  min-width: 8.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--gradient-cyber);
+  color: var(--bg-primary);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.suggestionContent {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  display: flex;
+  align-items: center;
+}
+
+/* rem 容器 - 纯 rem 方案，不使用任何 transform scale */
+.remContainer {
+  background: #f5f7fa;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  overflow: visible;
+}
+
+.demoInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1.125rem;
+  background: var(--bg-tertiary);
+  border-radius: 0.5rem;
+  border: 0.0625rem solid var(--border-subtle);
+}
+
+.infoLabel {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.0625rem;
+  font-weight: 700;
+}
+
+.infoValue {
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  color: var(--accent-cyan);
+  font-weight: 600;
 }

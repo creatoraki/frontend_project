@@ -6,6 +6,7 @@ const navItems = [
   { path: '/rem', label: 'rem 方案', icon: '⬡', badge: null },
   { path: '/vwvh', label: 'vw/vh 方案', icon: '◇', badge: null },
   { path: '/scale', label: 'scale 缩放', icon: '⬢', badge: null },
+  { path: '/viewport-concepts', label: '视口概念', icon: '◐', badge: null },
   { path: '/media-query', label: '媒体查询', icon: '▣', badge: null },
   { path: '/grid', label: 'CSS Grid', icon: '⊞', badge: null },
   { path: '/flexbox', label: 'Flexbox', icon: '⇔', badge: null },
@@ -48,7 +49,7 @@ export default function Sidebar() {
         </div>
         <div className={styles.navSection}>
           <div className={styles.navSectionTitle}>等比缩放方案</div>
-          {navItems.slice(1, 4).map((item, index) => (
+          {navItems.slice(1, 5).map((item, index) => (
             <NavLink
               key={item.path}
               to={item.path}
@@ -65,7 +66,7 @@ export default function Sidebar() {
         </div>
         <div className={styles.navSection}>
           <div className={styles.navSectionTitle}>响应式布局方案</div>
-          {navItems.slice(4).map((item, index) => (
+          {navItems.slice(5).map((item, index) => (
             <NavLink
               key={item.path}
               to={item.path}
